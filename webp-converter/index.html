@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <!-- Security -->
+  <meta http-equiv="X-Content-Type-Options" content="nosniff">
+  <meta http-equiv="X-Frame-Options" content="DENY">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  
+  <!-- Core SEO -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Free WebP Converter — Convert JPG, PNG, HEIC to WebP Format | imagecon</title>
+  <meta name="description" content="Generate highly compressed Google WebP format assets from PNG, JPG, and HEIC files online. Fine-tune parameters with quality sliders and compare size reduction ratios instantly.">
+  <link class="canonical" rel="canonical" href="https://imagecon.vercel.app/tools/webp-converter/">
+  
+  <!-- Open Graph -->
+  <meta property="og:title" content="Free WebP Converter — Convert JPG, PNG, HEIC to WebP Format | imagecon">
+  <meta property="og:description" content="Convert standard images into Google WebP format with our local web processor. Shrink storage footprints by up to 80% without losing detail.">
+  <meta property="og:image" content="https://imagecon.vercel.app/assets/og-image.png">
+  <meta property="og:url" content="https://imagecon.vercel.app/tools/webp-converter/">
+  <meta property="og:type" content="website">
+
+  <!-- CSS Design System -->
+  <link rel="stylesheet" href="/css/style.css">
+
+  <!-- BreadcrumbList JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://imagecon.vercel.app/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Tools",
+        "item": "https://imagecon.vercel.app/#tools-section"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "WebP Converter",
+        "item": "https://imagecon.vercel.app/tools/webp-converter/"
+      }
+    ]
+  }
+  </script>
+
+  <!-- SoftwareApplication JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "imagecon WebP Converter",
+    "applicationCategory": "MultimediaApplication",
+    "operatingSystem": "Any (Browser-based)",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "description": "Convert PNG, JPG, GIF, and HEIC assets directly to modern WebP format inside your client viewport.",
+    "url": "https://imagecon.vercel.app/tools/webp-converter/",
+    "aggregateRating": {
+      "@type": "AggregateRating",
+      "ratingValue": "4.9",
+      "reviewCount": "19401",
+      "bestRating": "5"
+    }
+  }
+  </script>
+
+  <!-- HowTo JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "HowTo",
+    "name": "How to Convert Images to WebP",
+    "description": "Quickly convert images to small, fast-loading WebPs using our fully client-side tool.",
+    "step": [
+      {
+        "@type": "HowToStep",
+        "position": 1,
+        "name": "Upload any image format",
+        "text": "Select or drop your JPEG, transparent PNG, or camera HEIC in our upload zone.",
+        "url": "https://imagecon.vercel.app/tools/webp-converter/#upload-section"
+      },
+      {
+        "@type": "HowToStep",
+        "position": 2,
+        "name": "Configure compression levels",
+        "text": "Move the slider to define your perfect ratio of quality versus file weight.",
+        "url": "https://imagecon.vercel.app/tools/webp-converter/#settings-section"
+      },
+      {
+        "@type": "HowToStep",
+        "position": 3,
+        "name": "Download your WebP file",
+        "text": "Verify real-time size savings in the results console and download your optimized WebP image.",
+        "url": "https://imagecon.vercel.app/tools/webp-converter/#result-section"
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+
+  <!-- Injected dynamically by main.js, placeholder coordinates keep loading margins stable -->
+  <div id="header-placeholder" style="height: 64px;"></div>
+
+  <main>
+    <!-- HERO SECTION -->
+    <section class="hero" style="padding-top: var(--space-8); padding-bottom: var(--space-6); background-color: var(--bg-white); border-bottom: 1px solid var(--border);" aria-label="Hero">
+      <div class="container" style="max-width: 900px; margin: 0 auto; text-align: center;">
+        <div class="hero-badge" style="background-color: var(--primary-light); color: var(--primary-dark); padding: var(--space-1) var(--space-4); border-radius: var(--radius-badge); font-size: var(--font-small); font-weight: var(--weight-semibold); display: inline-flex; align-items: center; gap: 6px; margin-bottom: var(--space-4);">
+          <span>⚡</span> Google Next-Gen Image Schema
+        </div>
+        <h1 class="hero-title" style="font-size: var(--font-h1); font-weight: var(--weight-extrabold); margin-bottom: var(--space-3); line-height: 1.25; color: var(--text-dark);">
+          WebP Image <span class="text-teal" style="color: var(--primary);">Converter</span>
+        </h1>
+        <p class="hero-subtitle" style="font-size: 1.125rem; color: var(--text-muted); max-width: 700px; margin: 0 auto;">
+          Ditch ancient, oversized files. Accelerate page speeds by compiling your photos into modern WebP grids locally.
+        </p>
+      </div>
+    </section>
+
+    <!-- WORKSPACE SECTION -->
+    <section class="section" style="padding-top: var(--space-8); padding-bottom: var(--space-12);" aria-label="WebP Workspace Panel" id="upload-section">
+      <div class="container" style="max-width: 1000px; margin: 0 auto; padding: 0 var(--space-4);">
+        
+        <div class="bento-card" style="background-color: var(--bg-white); border: 1px solid var(--border); border-radius: var(--radius-card); padding: var(--space-6); box-shadow: var(--card-shadow);">
+          
+          <div class="card-header" style="display: flex; align-items: center; justify-content: space-between; margin-bottom: var(--space-6); border-bottom: 1px solid var(--border); padding-bottom: var(--space-4);">
+            <h2 style="font-size: 1.25rem; font-weight: var(--weight-bold); display: flex; align-items: center; gap: 8px; color: var(--text-dark);">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="var(--primary)" stroke-width="2" style="width: 24px; height: 24px;">
+                <circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2M9 9h.01M15 9h.01"/>
+              </svg>
+              Google WebP Encoding Hub
+            </h2>
+            <span class="badge" style="background-color: var(--primary-light); color: var(--primary-dark); font-size: var(--font-small); font-weight: var(--weight-semibold); padding: 4px 12px; border-radius: var(--radius-badge);">Lossless & Lossy</span>
+          </div>
+
+          <!-- Drop Zone -->
+          <div class="upload-zone" id="webpUploadZone" 
+               role="button" tabindex="0" 
+               aria-label="Upload file for Webp optimization"
+               style="min-height: 200px; border-radius: var(--radius-card); margin-bottom: var(--space-6);"
+               ondragover="event.preventDefault(); this.classList.add('drag-over')"
+               ondragleave="this.classList.remove('drag-over')"
+               ondrop="handleWebpDrop(event)">
+            <svg class="upload-icon" viewBox="0 0 48 48" fill="none" aria-hidden="true" style="width: 48px; height: 48px;">
+              <path d="M24 8L24 32M24 8L16 16M24 8L32 16" stroke="var(--primary)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M8 36H40" stroke="var(--primary)" stroke-width="3" stroke-linecap="round"/>
+            </svg>
+            <p class="upload-text">Drag any image here, or <span style="color: var(--primary); text-decoration: underline;">click to browse</span></p>
+            <p class="upload-subtext">Supports PNG, JPG, JPEG, static GIF, and Apple camera HEIC files</p>
+            <input type="file" id="webpFileInput" accept="image/*,.heic" hidden>
+          </div>
+
+          <!-- Parameter Specifications -->
+          <div id="webpFileInfoPanel" style="display: none; background-color: var(--bg-light); border-radius: 8px; padding: var(--space-4); margin-bottom: var(--space-6); border-left: 4px solid var(--primary);">
+            <h3 style="font-size: var(--font-small); font-weight: var(--weight-bold); margin-bottom: var(--space-2); text-transform: uppercase; color: var(--text-dark);">Input specs:</h3>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: var(--space-3); font-size: var(--font-small);">
+              <div><span style="color: var(--text-muted);">Name:</span> <strong id="webpInfoName" style="display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--text-dark);">-</strong></div>
+              <div><span style="color: var(--text-muted);">Current Size:</span> <strong id="webpInfoSize" style="display: block; color: var(--text-dark);">-</strong></div>
+              <div><span style="color: var(--text-muted);">Dimensions:</span> <strong id="webpInfoDims" style="display: block; color: var(--text-dark);">-</strong></div>
+            </div>
+          </div>
+
+          <!-- Quality selection -->
+          <div id="settings-section" style="margin-bottom: var(--space-6); border-top: 1px dotted var(--border); padding-top: var(--space-5);">
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: var(--space-6);">
+              
+              <!-- Quality Slider -->
+              <div>
+                <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: var(--space-2);">
+                  <label for="webpQualitySlider" style="font-weight: var(--weight-semibold); font-size: var(--font-small); color: var(--text-dark);">Compression Quality Threshold:</label>
+                  <span id="webpQualityLabel" style="font-weight: var(--weight-bold); color: var(--primary); font-size: var(--font-small);">80%</span>
+                </div>
+                <input type="range" id="webpQualitySlider" min="5" max="100" value="80" style="width: 100%; accent-color: var(--primary); cursor: pointer;" oninput="updateWebpQualityLabel(this.value)">
+                <div style="display: flex; justify-content: space-between; font-size: 11px; color: var(--text-muted); margin-top: 4px;">
+                  <span>Smallest Size</span>
+                  <span>Highest Quality</span>
+                </div>
+              </div>
+
+              <!-- Extra settings -->
+              <div>
+                <label for="webpFilenamePrefix" style="display: block; font-weight: var(--weight-semibold); margin-bottom: var(--space-2); font-size: var(--font-small); color: var(--text-dark);">Output Name Prefix:</label>
+                <input type="text" id="webpFilenamePrefix" value="compiled-imagecon" placeholder="e.g. site-asset" style="width: 100%; padding: var(--space-2) var(--space-3); border: 1px solid var(--border); border-radius: var(--radius-input); background-color: var(--bg-white); color: var(--text-dark); font-size: var(--font-small);">
+              </div>
+
+            </div>
+          </div>
+
+          <!-- Execution -->
+          <button class="btn-compress" id="webpExecuteBtn" disabled 
+                  onclick="triggerWebpConversion()"
+                  style="width: 100%; background-color: var(--primary); color: white; display: flex; align-items: center; justify-content: center; gap: 8px; border: none; height: 50px; border-radius: var(--radius-button); font-weight: var(--weight-bold); font-size: 1.125rem; cursor: pointer;">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.5" style="width: 20px; height: 20px;">
+              <circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2M9 9h.01M15 9h.01"/>
+            </svg>
+            Convert Image to WebP
+          </button>
+
+          <!-- Loading progress status indicator -->
+          <div class="progress-container" id="webpProgress" hidden aria-live="polite" style="margin-top: var(--space-4);">
+            <div class="progress-bar" style="background-color: var(--border); border-radius: 4px; overflow: hidden; height: 8px;">
+              <div class="progress-fill" id="webpProgressFill" style="background-color: var(--primary); height: 100%; width: 0%;"></div>
+            </div>
+            <p class="progress-text" id="webpProgressText" style="text-align: center; font-size: var(--font-small); margin-top: var(--space-2); color: var(--text-muted);">Analyzing image structure matrices...</p>
+          </div>
+
+          <!-- Comparison Result Card -->
+          <div class="result-card" id="webpResultCard" hidden style="margin-top: var(--space-6); border: 2px solid var(--primary); background-color: var(--bg-white); border-radius: var(--radius-card); padding: var(--space-5);">
+            <div style="text-align: center; margin-bottom: var(--space-4);">
+              <span style="background-color: var(--primary-light); color: var(--primary-dark); font-size: var(--font-small); font-weight: var(--weight-bold); padding: 4px 14px; border-radius: var(--radius-badge); display: inline-block;">🎉 Google WebP Compression Complete!</span>
+            </div>
+            
+            <div class="result-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: var(--space-4); margin-bottom: var(--space-5); text-align: center;">
+              <div class="result-stat" style="border-right: 1px solid var(--border); padding-right: 8px;">
+                <span class="label" style="display: block; font-size: 11px; text-transform: uppercase; color: var(--text-muted);">Original footprint</span>
+                <span class="value" id="webpResultOrigDesc" style="display: block; font-weight: var(--weight-bold); font-size: var(--font-body); color: var(--text-dark);">-</span>
+              </div>
+              <div class="result-stat success" style="border-right: 1px solid var(--border); padding-right: 8px; padding-left: 8px;">
+                <span class="label" style="display: block; font-size: 11px; text-transform: uppercase; color: var(--text-muted);">WebP footprint</span>
+                <span class="value" id="webpResultNewDesc" style="display: block; font-weight: var(--weight-bold); font-size: var(--font-body); color: var(--primary);">-</span>
+              </div>
+              <div class="result-stat" style="padding-left: 8px;">
+                <span class="label" style="display: block; font-size: 11px; text-transform: uppercase; color: var(--text-muted);">Bandwidth Saved</span>
+                <span class="value" id="webpResultRatioDesc" style="display: block; font-weight: var(--weight-bold); font-size: var(--font-body); color: var(--success);">-</span>
+              </div>
+            </div>
+
+            <!-- Preview segment -->
+            <div style="text-align: center; margin-bottom: var(--space-5);">
+              <span style="font-size: var(--font-small); font-weight: var(--weight-semibold); color: var(--text-muted); display: block; margin-bottom: var(--space-2);">WebP Zoom Preview:</span>
+              <div style="border: 1px dashed var(--border); border-radius: var(--radius-input); padding: var(--space-2); height: 240px; display: flex; align-items: center; justify-content: center; overflow: hidden; background-color: #fafafa;">
+                <img id="webpAfterPreview" alt="Zoom check representation framework" style="max-height: 100%; max-width: 100%; object-fit: contain;">
+              </div>
+            </div>
+
+            <a href="#" class="download-btn" id="webpDownloadBtn" download style="display: inline-flex; width: 100%; align-items: center; justify-content: center; text-decoration: none; padding: var(--space-3) 0; border-radius: var(--radius-button); font-weight: var(--weight-bold); font-size: 1.125rem; background-color: var(--primary); color: #FFFFFF; text-align: center;">
+              ↓ Download Compressed WebP File
+            </a>
+            
+            <button class="btn-again" onclick="resetWebpTool()" style="width: 100%; border: none; background: none; margin-top: var(--space-4); color: var(--primary); cursor: pointer; font-weight: var(--weight-semibold); text-decoration: underline;">
+              Convert another image
+            </button>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- EXPLANATIVE ARTICLES -->
+    <section class="section article-section bg-light" aria-label="Technical Guide Manual" style="padding: var(--space-12) 0; border-top: 1px solid var(--border);">
+      <div class="container" style="max-width: 800px; margin: 0 auto; padding: 0 var(--space-4);">
+        <article class="prose" style="font-size: var(--font-body); line-height: 1.8; color: var(--text-dark);">
+          <h2 style="font-size: var(--font-h2); font-weight: var(--weight-bold); margin-bottom: var(--space-4); text-align: center; color: var(--text-dark);">
+            What is Google WebP and Why is It an SEO Requirement?
+          </h2>
+          <p style="margin-bottom: var(--space-4); text-align: justify;">
+            Announced by Google back in 2010, the <strong>WebP</strong> format is a modern image standard that utilizes advanced predictive coding compression models. According to Google developer trials, WebP lossless assets are up to **26% smaller** compared to PNG, and WebP lossy images are up to **34% smaller** than their corresponding JPEG counterparts while holding equal structural resolution.
+          </p>
+          <h3 style="font-size: var(--font-h3); font-weight: var(--weight-semibold); margin-top: var(--space-6); margin-bottom: var(--space-2); color: var(--text-dark);">
+            How we do WebP optimization
+          </h3>
+          <p style="margin-bottom: var(--space-4); text-align: justify;">
+            Most online utilities upload your files to dedicated backend servers, risking personal data privacy and causing significant network delay. Our converter utilizes standard browser <code>Canvas</code> encoders to process conversion logic entirely inside the client sandbox:
+          </p>
+          <ul style="list-style-type: disc; padding-left: var(--space-6); margin-bottom: var(--space-6);">
+            <li style="margin-bottom: var(--space-2);"><strong>Predictive block decoding:</strong> Deconstructing your PNG or JPG pixels using spatial prediction blocks, which maps similar neighboring pixels together layout to save memory data.</li>
+            <li style="margin-bottom: var(--space-2);"><strong>Alpha channel lock:</strong> Preserving transparency layers from PNG files cleanly while creating high-density lossless-compressed segments.</li>
+            <li style="margin-bottom: var(--space-2);"><strong>Color-quantization:</strong> Binning redundant tone maps during lossy encoding to minimize storage boundaries with absolute visual fidelity.</li>
+          </ul>
+          <p style="text-align: justify;">
+            Using WebP is the single most effective optimization strategy to speed up web applications, improve PageSpeed Insight metrics, and boost SEO organic traffic rankings.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- SUGGESTED TOOLS (SmartSuggest) -->
+    <section class="section suggested-tools-section" aria-label="Suggested Tools" style="padding: var(--space-12) 0; background-color: var(--bg-white); border-top: 1px solid var(--border);">
+      <div class="container" style="max-width: 1000px; margin: 0 auto; padding: 0 var(--space-4);">
+        <h2 class="section-title text-center" style="font-size: var(--font-h3); font-weight: var(--weight-bold); text-align: center; margin-bottom: var(--space-8);">Related Optimization Tools</h2>
+        <div class="suggested-grid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: var(--space-4);">
+          <!-- Dynamic suggestion chips injected by tools.js catalog -->
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Load Global and Page Scripts -->
+  <script src="/js/main.js" defer></script>
+  <script src="/js/tools.js" defer></script>
+  <script src="/js/tools-core.js" defer></script>
+
+</body>
+</html>

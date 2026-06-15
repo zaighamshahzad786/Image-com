@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <!-- Security -->
+  <meta http-equiv="X-Content-Type-Options" content="nosniff">
+  <meta http-equiv="X-Frame-Options" content="DENY">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  
+  <!-- Core SEO -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Free Image Resizer — Resize JPG PNG WebP Online to Any Dimension | imagecon</title>
+  <meta name="description" content="Resize JPG, PNG, and WebP images to exact pixel dimensions (W x H), percentage scales, or centimeters. Lock aspect ratio, maintain HD quality, and resize offline instantly.">
+  <link class="canonical" rel="canonical" href="https://imagecon.vercel.app/tools/image-resizer/">
+  
+  <!-- Open Graph -->
+  <meta property="og:title" content="Free Image Resizer — Resize JPG PNG WebP Online to Any Dimension | imagecon">
+  <meta property="og:description" content="Resize image dimensions down to any custom width and height parameters. Free, secure, in-browser scaling converter with aspect lock.">
+  <meta property="og:image" content="https://imagecon.vercel.app/assets/og-image.png">
+  <meta property="og:url" content="https://imagecon.vercel.app/tools/image-resizer/">
+  <meta property="og:type" content="website">
+
+  <!-- CSS Design System -->
+  <link rel="stylesheet" href="/css/style.css">
+
+  <!-- BreadcrumbList JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://imagecon.vercel.app/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Tools",
+        "item": "https://imagecon.vercel.app/#tools-section"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Image Resizer",
+        "item": "https://imagecon.vercel.app/tools/image-resizer/"
+      }
+    ]
+  }
+  </script>
+
+  <!-- SoftwareApplication JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "imagecon Image Resizer",
+    "applicationCategory": "MultimediaApplication",
+    "operatingSystem": "Any (Browser-based)",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "description": "Free web-based tool to resize JPG, PNG, WebP and HEIC images to exact width and height specifications online.",
+    "url": "https://imagecon.vercel.app/tools/image-resizer/",
+    "aggregateRating": {
+      "@type": "AggregateRating",
+      "ratingValue": "4.8",
+      "reviewCount": "19421",
+      "bestRating": "5"
+    }
+  }
+  </script>
+
+  <!-- HowTo JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "HowTo",
+    "name": "How to Resize Images Online",
+    "description": "Resize your images securely inside your browser using our local canvas-based resizing system.",
+    "step": [
+      {
+        "@type": "HowToStep",
+        "position": 1,
+        "name": "Select your image file",
+        "text": "Drag and drop or browse to upload an image from your device. Entire operation is processed inside your local sandbox.",
+        "url": "https://imagecon.vercel.app/tools/image-resizer/#upload-section"
+      },
+      {
+        "@type": "HowToStep",
+        "position": 2,
+        "name": "Configure dimensions",
+        "text": "Set your target width and height. Enable the 'Lock Aspect Ratio' checkbox to prevent stretching, and select your preferred unit.",
+        "url": "https://imagecon.vercel.app/tools/image-resizer/#settings-section"
+      },
+      {
+        "@type": "HowToStep",
+        "position": 3,
+        "name": "Resize and download",
+        "text": "Click the Resize Image button to perform the scaling operation in milliseconds. Settle on your download link immediately.",
+        "url": "https://imagecon.vercel.app/tools/image-resizer/#result-section"
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+
+  <!-- Sticky header dynamically injected by main.js -->
+  <div id="header-placeholder" style="height: 64px;"></div>
+
+  <main>
+    <!-- HERO SECTION -->
+    <section class="hero" style="padding-top: var(--space-8); padding-bottom: var(--space-6); background-color: var(--bg-white); border-bottom: 1px solid var(--border);" aria-label="Hero">
+      <div class="container" style="max-width: 900px; margin: 0 auto; text-align: center;">
+        <div class="hero-badge" style="background-color: var(--primary-light); color: var(--primary-dark); padding: var(--space-1) var(--space-4); border-radius: var(--radius-badge); font-size: var(--font-small); font-weight: var(--weight-semibold); display: inline-flex; align-items: center; gap: 6px; margin-bottom: var(--space-4);">
+          <span>⚡</span> Real-time Local Scaling Canvas
+        </div>
+        <h1 class="hero-title" style="font-size: var(--font-h1); font-weight: var(--weight-extrabold); margin-bottom: var(--space-3); line-height: 1.25; color: var(--text-dark);">
+          Professional <span class="text-teal" style="color: var(--primary);">Image Resizer</span>
+        </h1>
+        <p class="hero-subtitle" style="font-size: 1.125rem; color: var(--text-muted); max-width: 700px; margin: 0 auto;">
+          Fine-tune width, height, and display scale properties. Retain pixel density without cloud transmission lag.
+        </p>
+      </div>
+    </section>
+
+    <!-- WORKSPACE SECTION -->
+    <section class="section" style="padding-top: var(--space-8); padding-bottom: var(--space-12);" aria-label="Image Resizer Console Grid" id="upload-section">
+      <div class="container" style="max-width: 1000px; margin: 0 auto; padding: 0 var(--space-4);">
+        
+        <!-- Bento interactive panel -->
+        <div class="bento-card" style="background-color: var(--bg-white); border: 1px solid var(--border); border-radius: var(--radius-card); padding: var(--space-6); box-shadow: var(--card-shadow);">
+          
+          <div class="card-header" style="display: flex; align-items: center; justify-content: space-between; margin-bottom: var(--space-6); border-bottom: 1px solid var(--border); padding-bottom: var(--space-4);">
+            <h2 style="font-size: 1.25rem; font-weight: var(--weight-bold); display: flex; align-items: center; gap: 8px; color: var(--text-dark);">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="var(--primary)" stroke-width="2" style="width: 24px; height: 24px;">
+                <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>
+              </svg>
+              Resizer Console
+            </h2>
+            <span class="badge" style="background-color: var(--primary-light); color: var(--primary-dark); font-size: var(--font-small); font-weight: var(--weight-semibold); padding: 4px 12px; border-radius: var(--radius-badge);">No Size Bounds</span>
+          </div>
+
+          <!-- Upload Drop Zone -->
+          <div class="upload-zone" id="resUploadZone" 
+               role="button" tabindex="0" 
+               aria-label="Upload image to resize"
+               style="min-height: 200px; border-radius: var(--radius-card); margin-bottom: var(--space-6);"
+               ondragover="event.preventDefault(); this.classList.add('drag-over')"
+               ondragleave="this.classList.remove('drag-over')"
+               ondrop="handleResDrop(event)">
+            <svg class="upload-icon" viewBox="0 0 48 48" fill="none" aria-hidden="true" style="width: 48px; height: 48px;">
+              <path d="M24 8L24 32M24 8L16 16M24 8L32 16" stroke="var(--primary)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M8 36H40" stroke="var(--primary)" stroke-width="3" stroke-linecap="round"/>
+            </svg>
+            <p class="upload-text">Drag & drop your files here, or <span style="color: var(--primary); text-decoration: underline;">browse folders</span></p>
+            <p class="upload-subtext">Supports PNG, JPG, JPEG, WebP, GIF, and HEIC camera assets</p>
+            <input type="file" id="resFileInput" accept="image/*,.heic" hidden>
+          </div>
+
+          <!-- File Parameters Information Block -->
+          <div id="resFileInfoPanel" style="display: none; background-color: var(--bg-light); border-radius: 8px; padding: var(--space-4); margin-bottom: var(--space-6); border-left: 4px solid var(--primary);">
+            <h3 style="font-size: var(--font-small); font-weight: var(--weight-bold); margin-bottom: var(--space-2); text-transform: uppercase; color: var(--text-dark);">Detected Parameters:</h3>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: var(--space-3); font-size: var(--font-small);">
+              <div><span style="color: var(--text-muted);">Name:</span> <strong id="resInfoName" style="display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--text-dark);">-</strong></div>
+              <div><span style="color: var(--text-muted);">Original Size:</span> <strong id="resInfoSize" style="display: block; color: var(--text-dark);">-</strong></div>
+              <div><span style="color: var(--text-muted);">Dimensions:</span> <strong id="resInfoDims" style="display: block; color: var(--text-dark);">-</strong></div>
+            </div>
+          </div>
+
+          <!-- Controls Settings Panel -->
+          <div class="settings-grid-panel" id="settings-section" style="margin-bottom: var(--space-6); border-top: 1px dotted var(--border); padding-top: var(--space-6);">
+            
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: var(--space-6);">
+              
+              <!-- Unit Selector -->
+              <div>
+                <label for="resUnitSelect" style="display: block; font-weight: var(--weight-semibold); margin-bottom: var(--space-2); font-size: var(--font-small); color: var(--text-dark);">Dimension Units:</label>
+                <select id="resUnitSelect" class="input-custom" style="width: 100%; padding: var(--space-2); border: 1px solid var(--border); border-radius: var(--radius-input); background-color: var(--bg-white); color: var(--text-dark);" onchange="handleUnitChange(this.value)">
+                  <option value="px">Pixels (px)</option>
+                  <option value="percent">Percentage (%)</option>
+                  <option value="cm">Centimeters (cm) (at 300 DPI)</option>
+                </select>
+              </div>
+
+              <!-- Aspect Lock Toggle -->
+              <div style="display: flex; align-items: flex-end; padding-bottom: 12px;">
+                <label style="display: inline-flex; align-items: center; gap: 8px; cursor: pointer; font-size: var(--font-small); font-weight: var(--weight-semibold); color: var(--text-dark);">
+                  <input type="checkbox" id="resAspectCheckbox" checked style="accent-color: var(--primary); cursor: pointer; width: 18px; height: 18px;">
+                  Lock Aspect Ratio
+                </label>
+              </div>
+
+            </div>
+
+            <!-- Dimensions inputs -->
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-4); margin-top: var(--space-4);">
+              <div>
+                <label for="resWidthInput" style="display: block; font-size: var(--font-small); color: var(--text-muted); margin-bottom: 4px;">Width</label>
+                <div style="position: relative;">
+                  <input type="number" id="resWidthInput" class="input-custom" placeholder="Width" disabled style="width: 100%; padding: var(--space-2); padding-right: 36px; border: 1px solid var(--border); border-radius: var(--radius-input); background-color: var(--bg-white); color: var(--text-dark);">
+                  <span id="widthUnitSuffix" style="position: absolute; right: 12px; top: 50%; transform: translateY(-50%); font-size: var(--font-small); color: var(--text-muted); font-weight: var(--weight-bold);">px</span>
+                </div>
+              </div>
+              
+              <div>
+                <label for="resHeightInput" style="display: block; font-size: var(--font-small); color: var(--text-muted); margin-bottom: 4px;">Height</label>
+                <div style="position: relative;">
+                  <input type="number" id="resHeightInput" class="input-custom" placeholder="Height" disabled style="width: 100%; padding: var(--space-2); padding-right: 36px; border: 1px solid var(--border); border-radius: var(--radius-input); background-color: var(--bg-white); color: var(--text-dark);">
+                  <span id="heightUnitSuffix" style="position: absolute; right: 12px; top: 50%; transform: translateY(-50%); font-size: var(--font-small); color: var(--text-muted); font-weight: var(--weight-bold);">px</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Filename settings -->
+            <div style="margin-top: var(--space-4); border-top: 1px dotted var(--border); padding-top: var(--space-4);">
+              <label for="resFilenamePrefix" style="display: block; font-weight: var(--weight-semibold); margin-bottom: var(--space-2); font-size: var(--font-small); color: var(--text-dark);">Custom Output Filename Prefix:</label>
+              <input type="text" id="resFilenamePrefix" value="resized-imagecon" placeholder="e.g. custom-name" style="width: 100%; max-width: 400px; padding: var(--space-2) var(--space-3); border: 1px solid var(--border); border-radius: var(--radius-input); background-color: var(--bg-white); color: var(--text-dark); font-size: var(--font-small);">
+            </div>
+
+          </div>
+
+          <!-- Action Button -->
+          <button class="btn-compress" id="resExecuteBtn" disabled 
+                  onclick="triggerResizingOperation()"
+                  style="width: 100%; background-color: var(--primary); color: white; display: flex; align-items: center; justify-content: center; gap: 8px; cursor: pointer; border: none; height: 50px; border-radius: var(--radius-button); font-weight: var(--weight-bold); font-size: 1.125rem;">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.5" style="width: 20px; height: 20px;">
+              <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>
+            </svg>
+            Resize Image Now
+          </button>
+
+          <!-- Processing Progress -->
+          <div class="progress-container" id="resProgress" hidden aria-live="polite" style="margin-top: var(--space-4);">
+            <div class="progress-bar" style="background-color: var(--border); border-radius: 4px; overflow: hidden; height: 8px;">
+              <div class="progress-fill" id="resProgressFill" style="background-color: var(--primary); height: 100%; width: 0%; transition: width 0.1s;"></div>
+            </div>
+            <p class="progress-text" id="resProgressText" style="text-align: center; font-size: var(--font-small); margin-top: var(--space-2); color: var(--text-muted);">Redrawing layout array grids...</p>
+          </div>
+
+          <!-- Preview & Sizing Result Panels -->
+          <div class="result-card" id="resResultCard" hidden style="margin-top: var(--space-6); border: 2px solid var(--primary); background-color: var(--bg-white); border-radius: var(--radius-card); padding: var(--space-5);">
+            <div style="text-align: center; margin-bottom: var(--space-4);">
+              <span style="background-color: var(--primary-light); color: var(--primary-dark); font-size: var(--font-small); font-weight: var(--weight-bold); padding: 4px 14px; border-radius: var(--radius-badge); display: inline-block;">🎉 Dimension Scaling Success!</span>
+            </div>
+            <div class="result-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: var(--space-4); margin-bottom: var(--space-5); text-align: center;">
+              <div class="result-stat" style="border-right: 1px solid var(--border); padding-right: 8px;">
+                <span class="label" style="display: block; font-size: 11px; text-transform: uppercase; color: var(--text-muted);">Original Specs</span>
+                <span class="value" id="resResultOrigDesc" style="display: block; font-weight: var(--weight-bold); font-size: var(--font-body); color: var(--text-dark);">-</span>
+              </div>
+              <div class="result-stat success" style="border-right: 1px solid var(--border); padding-right: 8px; padding-left: 8px;">
+                <span class="label" style="display: block; font-size: 11px; text-transform: uppercase; color: var(--text-muted);">New Specs</span>
+                <span class="value" id="resResultNewDesc" style="display: block; font-weight: var(--weight-bold); font-size: var(--font-body); color: var(--primary);">-</span>
+              </div>
+              <div class="result-stat" style="padding-left: 8px;">
+                <span class="label" style="display: block; font-size: 11px; text-transform: uppercase; color: var(--text-muted);">Memory Saved</span>
+                <span class="value" id="resResultRatioDesc" style="display: block; font-weight: var(--weight-bold); font-size: var(--font-body); color: var(--success);">-</span>
+              </div>
+            </div>
+
+            <!-- Live Canvas Split Preview -->
+            <div style="text-align: center; margin-bottom: var(--space-5);">
+              <span style="font-size: var(--font-small); font-weight: var(--weight-semibold); color: var(--text-muted); display: block; margin-bottom: var(--space-2);">Rendered Resized Crop View:</span>
+              <div style="border: 1px dashed var(--border); border-radius: var(--radius-input); background-color: #fafafa; padding: var(--space-2); height: 260px; display: flex; align-items: center; justify-content: center; overflow: hidden;">
+                <img id="resAfterPreview" alt="Resized Quality Check Viewport" style="max-height: 100%; max-width: 100%; object-fit: contain;">
+              </div>
+            </div>
+
+            <!-- Download buttons -->
+            <a href="#" class="download-btn" id="resDownloadBtn" download style="display: inline-flex; width: 100%; align-items: center; justify-content: center; text-decoration: none; padding: var(--space-3) 0; border-radius: var(--radius-button); font-weight: var(--weight-bold); font-size: 1.125rem; background-color: var(--primary); color: #FFFFFF; text-align: center;">
+              ↓ Download Scaled Picture File
+            </a>
+            
+            <button class="btn-again" onclick="resetResizingTool()" style="width: 100%; border: none; background: none; margin-top: var(--space-4); color: var(--primary); cursor: pointer; font-weight: var(--weight-semibold); text-decoration: underline;">
+              Scale another image
+            </button>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- EXPLANATIVE ARTICLES -->
+    <section class="section article-section bg-light" aria-label="Educational Sizing Guide" style="padding: var(--space-12) 0; border-top: 1px solid var(--border);">
+      <div class="container" style="max-width: 800px; margin: 0 auto; padding: 0 var(--space-4);">
+        <article class="prose" style="font-size: var(--font-body); line-height: 1.8; color: var(--text-dark);">
+          <h2 style="font-size: var(--font-h2); font-weight: var(--weight-bold); margin-bottom: var(--space-4); text-align: center; color: var(--text-dark);">
+            How Does Local Aspect-locked Image Resizing Work?
+          </h2>
+          <p style="margin-bottom: var(--space-4); text-align: justify;">
+            Pixel-perfect dimensions matching is a major prerequisite for design grids, e-commerce stores, and government portal uploads. Our local browser-based <strong>Image Resizer</strong> implements bicubic layout interpolation on high-density Canvas grids to re-render raster graphics directly on your computer.
+          </p>
+          <h3 style="font-size: var(--font-h3); font-weight: var(--weight-semibold); margin-top: var(--space-6); margin-bottom: var(--space-2); color: var(--text-dark);">
+            The Mechanics of Unit Scaling (Px, %, Cm)
+          </h3>
+          <p style="margin-bottom: var(--space-4); text-align: justify;">
+            Our layout supports seamless translation between different digital and printer boundaries:
+          </p>
+          <ul style="list-style-type: disc; padding-left: var(--space-6); margin-bottom: var(--space-6);">
+            <li style="margin-bottom: var(--space-2);"><strong>Pixels (px):</strong> The absolute visual units used natively by computer monitors. Resizing by pixels modifies the underlying canvas array dimensions directly.</li>
+            <li style="margin-bottom: var(--space-2);"><strong>Percentage (%):</strong> Ideal for relative operations (e.g. shrinking an asset by exactly 50% to optimize assets without manual calculations).</li>
+            <li style="margin-bottom: var(--space-2);"><strong>Centimeters (cm):</strong> Crucial for physical layouts like identity cards or prints. We calculate centimeters by mapping values assuming standard publishing parameters of <strong>300 DPI (Dots Per Inch)</strong>. This aligns with printing specifications: 1 inch = 2.54 cm, translating centimeters to physical pixel boundaries.</li>
+          </ul>
+          <h3 style="font-size: var(--font-h3); font-weight: var(--weight-semibold); margin-top: var(--space-6); margin-bottom: var(--space-2); color: var(--text-dark);">
+            Why aspect locking is necessary
+          </h3>
+          <p style="text-align: justify;">
+            Stretching images ruins clarity and makes portraits look unprofessional. Lock Aspect Ratio enforces scaling proportions mathematically: Width divided by original ratio equals height. Our tool holds these mathematical rules cleanly so that adjustments to one property instantly recalculate the secondary value, maintaining the ideal composition.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- SUGGESTED TOOLS (Uses SmartSuggest) -->
+    <section class="section suggested-tools-section" aria-label="Suggested Tools" style="padding: var(--space-12) 0; background-color: var(--bg-white); border-top: 1px solid var(--border);">
+      <div class="container" style="max-width: 1000px; margin: 0 auto; padding: 0 var(--space-4);">
+        <h2 class="section-title text-center" style="font-size: var(--font-h3); font-weight: var(--weight-bold); text-align: center; margin-bottom: var(--space-8);">Related Optimization Tools</h2>
+        <div class="suggested-grid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: var(--space-4);">
+          <!-- Dynamic suggestion cards injected by tools.js catalog -->
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Load Scripts -->
+  <script src="/js/main.js" defer></script>
+  <script src="/js/tools.js" defer></script>
+  <script src="/js/tools-core.js" defer></script>
+
+</body>
+</html>

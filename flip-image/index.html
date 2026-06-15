@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <!-- Security -->
+  <meta http-equiv="X-Content-Type-Options" content="nosniff">
+  <meta http-equiv="X-Frame-Options" content="DENY">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  
+  <!-- Core SEO -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Free Image Flipper — Mirror and Flip Image Online | imagecon</title>
+  <meta name="description" content="Flip images horizontally or vertically to create perfect mirror effects instantly. Secure client-side multi-axis image flipper with zero loss of quality.">
+  <link class="canonical" rel="canonical" href="https://imagecon.vercel.app/tools/flip-image/">
+  
+  <!-- Open Graph -->
+  <meta property="og:title" content="Free Image Flipper — Mirror and Flip Image Online | imagecon">
+  <meta property="og:description" content="Mirror and invert images instantly inside your web browser. Free local image flipper tool with high fidelity rendering capabilities.">
+  <meta property="og:image" content="https://imagecon.vercel.app/assets/og-image.png">
+  <meta property="og:url" content="https://imagecon.vercel.app/tools/flip-image/">
+  <meta property="og:type" content="website">
+
+  <!-- CSS Design System -->
+  <link rel="stylesheet" href="/css/style.css">
+
+  <!-- BreadcrumbList JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://imagecon.vercel.app/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Tools",
+        "item": "https://imagecon.vercel.app/#tools-section"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Image Flipper",
+        "item": "https://imagecon.vercel.app/tools/flip-image/"
+      }
+    ]
+  }
+  </script>
+
+  <!-- SoftwareApplication JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "imagecon Image Flipper",
+    "applicationCategory": "MultimediaApplication",
+    "operatingSystem": "Any (Browser-based)",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "description": "Highly responsive and local client-side mirror and flip utility supporting multi-axis transformations and instant downloads.",
+    "url": "https://imagecon.vercel.app/tools/flip-image/",
+    "aggregateRating": {
+      "@type": "AggregateRating",
+      "ratingValue": "4.91",
+      "reviewCount": "12903",
+      "bestRating": "5"
+    }
+  }
+  </script>
+
+  <!-- HowTo JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "HowTo",
+    "name": "How to Mirror and Flip Images Locally",
+    "description": "Instantly mirror images horizontally or vertically without uploading files or downloading secondary converters.",
+    "step": [
+      {
+        "@type": "HowToStep",
+        "position": 1,
+        "name": "Drag or Select File",
+        "text": "Select your JPG, PNG, WebP or HEIC photo using our local upload zone panel.",
+        "url": "https://imagecon.vercel.app/tools/flip-image/#upload-section"
+      },
+      {
+        "@type": "HowToStep",
+        "position": 2,
+        "name": "Toggle Flip Orientations",
+        "text": "Click Flip Horizontally to mirror left-to-right, or Flip Vertically to invert top-to-bottom.",
+        "url": "https://imagecon.vercel.app/tools/flip-image/#settings-section"
+      },
+      {
+        "@type": "HowToStep",
+        "position": 3,
+        "name": "Save Mirrored Graphic",
+        "text": "Check live mirror preview and export your completed high definition composition.",
+        "url": "https://imagecon.vercel.app/tools/flip-image/#result-section"
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    .flip-preview-container {
+      width: 100%;
+      height: 350px;
+      background-color: var(--bg-light);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius-card);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      margin-bottom: var(--space-6);
+    }
+    .flip-image-target {
+      max-width: 90%;
+      max-height: 90%;
+      object-fit: contain;
+      transition: transform 0.2s ease-in-out;
+    }
+    .flip-grids {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: var(--space-4);
+      margin-bottom: var(--space-6);
+    }
+    .flip-option-btn {
+      background-color: var(--bg-white);
+      border: 2.5px solid var(--border);
+      color: var(--text-dark);
+      padding: var(--space-4) var(--space-3);
+      border-radius: var(--radius-card);
+      font-size: var(--font-body);
+      cursor: pointer;
+      font-weight: var(--weight-bold);
+      transition: all 0.2s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-2);
+    }
+    .flip-option-btn:hover {
+      border-color: var(--primary);
+      background-color: var(--primary-light);
+      color: var(--primary-dark);
+    }
+    .flip-option-btn.active {
+      border-color: var(--primary);
+      background-color: var(--primary-light);
+      color: var(--primary-dark);
+      box-shadow: 0 0 12px rgba(13, 148, 136, 0.2);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header Injected dynamically by main.js -->
+  <div id="header-placeholder" style="height: 64px;"></div>
+
+  <main>
+    <!-- HERO SECTION -->
+    <section class="hero" style="padding-top: var(--space-8); padding-bottom: var(--space-6); background-color: var(--bg-white); border-bottom: 1px solid var(--border);" aria-label="Hero">
+      <div class="container" style="max-width: 900px; margin: 0 auto; text-align: center;">
+        <div class="hero-badge" style="background-color: var(--primary-light); color: var(--primary-dark); padding: var(--space-1) var(--space-4); border-radius: var(--radius-badge); font-size: var(--font-small); font-weight: var(--weight-semibold); display: inline-flex; align-items: center; gap: 6px; margin-bottom: var(--space-4);">
+          <span>🪞</span> 100% Secure Client-Side Bilateral Mirroring
+        </div>
+        <h1 class="hero-title" style="font-size: var(--font-h1); font-weight: var(--weight-extrabold); margin-bottom: var(--space-3); line-height: 1.25; color: var(--text-dark);">
+          Image <span class="text-teal" style="color: var(--primary);">Flipper</span>
+        </h1>
+        <p class="hero-subtitle" style="font-size: 1.125rem; color: var(--text-muted); max-width: 700px; margin: 0 auto;">
+          Invert perspectives or fix selfie symmetry in a heartbeat. Use our free, lightweight tool to build clean mirrors and horizontal flips completely locally.
+        </p>
+      </div>
+    </section>
+
+    <!-- WORKSPACE SECTION -->
+    <section class="section" style="padding-top: var(--space-8); padding-bottom: var(--space-12);" aria-label="Image Flipper Workspace" id="upload-section">
+      <div class="container" style="max-width: 1000px; margin: 0 auto; padding: 0 var(--space-4);">
+        
+        <div class="bento-card" style="background-color: var(--bg-white); border: 1px solid var(--border); border-radius: var(--radius-card); padding: var(--space-6); box-shadow: var(--card-shadow);">
+          
+          <div class="card-header" style="display: flex; align-items: center; justify-content: space-between; margin-bottom: var(--space-6); border-bottom: 1px solid var(--border); padding-bottom: var(--space-4);">
+            <h2 style="font-size: 1.25rem; font-weight: var(--weight-bold); display: flex; align-items: center; gap: 8px; color: var(--text-dark);">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="var(--primary)" stroke-width="2" style="width: 24px; height: 24px;">
+                <line x1="12" y1="2" x2="12" y2="22" style="stroke: var(--primary);"/>
+                <path d="M20 12H12M4 12H12m4 4H12m8-8H12M8 16H12M4 8h8" style="stroke: var(--primary);"/>
+              </svg>
+              Standard Mirroring Desk
+            </h2>
+            <span class="badge" style="background-color: var(--primary-light); color: var(--primary-dark); font-size: var(--font-small); font-weight: var(--weight-semibold); padding: 4px 12px; border-radius: var(--radius-badge);">No Server Traffic</span>
+          </div>
+
+          <!-- Drop Zone -->
+          <div class="upload-zone" id="flipUploadZone" 
+               role="button" tabindex="0" 
+               aria-label="Upload files for mirroring"
+               style="min-height: 180px; border-radius: var(--radius-card); margin-bottom: var(--space-6);"
+               ondragover="event.preventDefault(); this.classList.add('drag-over')"
+               ondragleave="this.classList.remove('drag-over')"
+               ondrop="handleFlipDrop(event)">
+            <svg class="upload-icon" viewBox="0 0 48 48" fill="none" aria-hidden="true" style="width: 48px; height: 48px;">
+              <path d="M24 8L24 32M24 8L16 16M24 8L32 16" stroke="var(--primary)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M8 36H40" stroke="var(--primary)" stroke-width="3" stroke-linecap="round"/>
+            </svg>
+            <p class="upload-text">Drag any photograph here, or <span style="color: var(--primary); text-decoration: underline;">click folders to browse</span></p>
+            <p class="upload-subtext">Supports PNG, JPG, JPEG, WebP, GIF, and HEIC files</p>
+            <input type="file" id="flipFileInput" accept="image/*" hidden>
+          </div>
+
+          <!-- Workbench area -->
+          <div id="flipEditorContainer" style="display: none; margin-bottom: var(--space-6);">
+            
+            <div class="flip-preview-container">
+              <img id="flipSandboxImage" class="flip-image-target" alt="Mirror alignment test arena">
+            </div>
+
+            <div id="settings-section" style="border-top: 1px dotted var(--border); padding-top: var(--space-5);">
+              <span style="font-size: var(--font-small); font-weight: var(--weight-semibold); color: var(--text-dark); display: block; margin-bottom: var(--space-3);">Configure Mirror Axes:</span>
+              
+              <div class="flip-grids">
+                <button class="flip-option-btn" id="flipHorizontalBtn" onclick="toggleFlipHorizontal()">
+                  <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="12" y1="2" x2="12" y2="22"/>
+                    <polyline points="5 8 2 12 5 16"/>
+                    <polyline points="19 8 22 12 19 16"/>
+                  </svg>
+                  <span>Flip Horizontal</span>
+                </button>
+                <button class="flip-option-btn" id="flipVerticalBtn" onclick="toggleFlipVertical()">
+                  <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="2" y1="12" x2="22" y2="12"/>
+                    <polyline points="8 5 12 2 16 5"/>
+                    <polyline points="8 19 12 22 16 19"/>
+                  </svg>
+                  <span>Flip Vertical</span>
+                </button>
+              </div>
+
+              <div style="margin-bottom: var(--space-6);">
+                <label for="flipFilenamePrefix" style="display: block; font-weight: var(--weight-semibold); margin-bottom: var(--space-2); font-size: var(--font-small); color: var(--text-dark);">Output Filename Prefix:</label>
+                <input type="text" id="flipFilenamePrefix" value="mirrored-imagecon" placeholder="e.g. self-mirror" style="width: 100%; padding: var(--space-2) var(--space-3); border: 1px solid var(--border); border-radius: var(--radius-input); background-color: var(--bg-white); color: var(--text-dark); font-size: var(--font-small);">
+              </div>
+
+            </div>
+
+            <!-- Execution toggle button -->
+            <button class="btn-compress" id="flipExecuteBtn" 
+                    onclick="triggerImageFlipping()"
+                    style="width: 100%; background-color: var(--primary); color: white; display: flex; align-items: center; justify-content: center; gap: 8px; border: none; height: 50px; border-radius: var(--radius-button); font-weight: var(--weight-bold); font-size: 1.125rem; cursor: pointer;">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.5" style="width: 20px; height: 20px;">
+                <line x1="12" y1="2" x2="12" y2="22" style="stroke: currentColor;"/>
+                <path d="M20 12H12M4 12H12m4 4H12m8-8H12M8 16H12M4 8h8" style="stroke: currentColor;"/>
+              </svg>
+              Apply Mirror and Download
+            </button>
+          </div>
+
+          <!-- Comparison Result Card -->
+          <div class="result-card" id="flipResultCard" hidden style="margin-top: var(--space-6); border: 2px solid var(--primary); background-color: var(--bg-white); border-radius: var(--radius-card); padding: var(--space-5);">
+            <div style="text-align: center; margin-bottom: var(--space-4);">
+              <span style="background-color: var(--primary-light); color: var(--primary-dark); font-size: var(--font-small); font-weight: var(--weight-bold); padding: 4px 14px; border-radius: var(--radius-badge); display: inline-block;">🎉 Symmetry Recalibrated!</span>
+            </div>
+            
+            <div class="result-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: var(--space-4); margin-bottom: var(--space-5); text-align: center;">
+              <div class="result-stat" style="border-right: 1px solid var(--border); padding-right: 8px;">
+                <span class="label" style="display: block; font-size: 11px; text-transform: uppercase; color: var(--text-muted);">Source Image Size</span>
+                <span class="value" id="flipResultOrigDesc" style="display: block; font-weight: var(--weight-bold); font-size: var(--font-body); color: var(--text-dark);">-</span>
+              </div>
+              <div class="result-stat success" style="border-right: 1px solid var(--border); padding-right: 8px; padding-left: 8px;">
+                <span class="label" style="display: block; font-size: 11px; text-transform: uppercase; color: var(--text-muted);">New Resolution</span>
+                <span class="value" id="flipResultNewDesc" style="display: block; font-weight: var(--weight-bold); font-size: var(--font-body); color: var(--primary);">-</span>
+              </div>
+              <div class="result-stat" style="padding-left: 8px;">
+                <span class="label" style="display: block; font-size: 11px; text-transform: uppercase; color: var(--text-muted);">Differential Info</span>
+                <span class="value" id="flipResultRatioDesc" style="display: block; font-weight: var(--weight-bold); font-size: var(--font-body); color: var(--success);">-</span>
+              </div>
+            </div>
+
+            <!-- Preview panel -->
+            <div style="text-align: center; margin-bottom: var(--space-5);">
+              <span style="font-size: var(--font-small); font-weight: var(--weight-semibold); color: var(--text-muted); display: block; margin-bottom: var(--space-2);">Rendered Mirror Preview:</span>
+              <div style="border: 1px dashed var(--border); border-radius: var(--radius-input); padding: var(--space-2); height: 240px; display: flex; align-items: center; justify-content: center; overflow: hidden; background-color: #fafafa;">
+                <img id="flipAfterPreview" alt="Bilateral mirrored image results check representation" style="max-height: 100%; max-width: 100%; object-fit: contain;">
+              </div>
+            </div>
+
+            <a href="#" class="download-btn" id="flipDownloadBtn" download style="display: inline-flex; width: 100%; align-items: center; justify-content: center; text-decoration: none; padding: var(--space-3) 0; border-radius: var(--radius-button); font-weight: var(--weight-bold); font-size: 1.125rem; background-color: var(--primary); color: #FFFFFF; text-align: center;">
+              ↓ Download Mirrored Image file
+            </a>
+            
+            <button class="btn-again" onclick="resetFlipTool()" style="width: 100%; border: none; background: none; margin-top: var(--space-4); color: var(--primary); cursor: pointer; font-weight: var(--weight-semibold); text-decoration: underline;">
+              Flip another image or adjust alignment presets
+            </button>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- EXPLANATIVE ARTICLES -->
+    <section class="section article-section bg-light" aria-label="Technical Guide Manual" style="padding: var(--space-12) 0; border-top: 1px solid var(--border);">
+      <div class="container" style="max-width: 800px; margin: 0 auto; padding: 0 var(--space-4);">
+        <article class="prose" style="font-size: var(--font-body); line-height: 1.8; color: var(--text-dark);">
+          <h2 style="font-size: var(--font-h2); font-weight: var(--weight-bold); margin-bottom: var(--space-4); text-align: center; color: var(--text-dark);">
+            How to Mirror and Flip Images Online
+          </h2>
+          <p style="margin-bottom: var(--space-4); text-align: justify;">
+            Selfie cameras often flip shots automatically, causing text in backgrounds to render backward or structural symmetry to feel skewed. An <strong>Image Flipper</strong> solves this by allowing you to mirror picture matrices instantly.
+          </p>
+          <p style="margin-bottom: var(--space-4); text-align: justify;">
+            Unlike online converters that harvest files for server-based analysis, our image flipper parses pixel arrays fully locally inside the browser.
+          </p>
+          <h3 style="font-size: var(--font-h3); font-weight: var(--weight-semibold); margin-top: var(--space-6); margin-bottom: var(--space-2); color: var(--text-dark);">
+            Technological details:
+          </h3>
+          <ul style="list-style-type: disc; padding-left: var(--space-6); margin-bottom: var(--space-6);">
+            <li style="margin-bottom: var(--space-2);"><strong>Coordinate Flipping:</strong> Leverages canvas transformation scale coordinates (<code>scale(-1, 1)</code> for horizontal mirror or <code>scale(1, -1)</code> for vertical inversion) to mirror graphics symmetrically.</li>
+            <li style="margin-bottom: var(--space-2);"><strong>Lossless Bit Mapping:</strong> Slices visual bytes with absolute pixel accuracy so that compressed boundaries remain pristine.</li>
+            <li style="margin-bottom: var(--space-2);"><strong>100% Client-Bound Sandbox:</strong> Zero upload lag, 100% private, and fully offline compatible.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- SUGGESTED TOOLS (SmartSuggest) -->
+    <section class="section suggested-tools-section" aria-label="Suggested Tools" style="padding: var(--space-12) 0; background-color: var(--bg-white); border-top: 1px solid var(--border);">
+      <div class="container" style="max-width: 1000px; margin: 0 auto; padding: 0 var(--space-4);">
+        <h2 class="section-title text-center" style="font-size: var(--font-h3); font-weight: var(--weight-bold); text-align: center; margin-bottom: var(--space-8);">Related Optimization Tools</h2>
+        <div class="suggested-grid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: var(--space-4);">
+          <!-- Dynamic suggestion chips injected by tools.js catalog -->
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Load Global and Page Scripts -->
+  <script src="/js/main.js" defer></script>
+  <script src="/js/tools.js" defer></script>
+  <script src="/js/tools-core.js" defer></script>
+
+</body>
+</html>

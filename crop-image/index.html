@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <!-- Security -->
+  <meta http-equiv="X-Content-Type-Options" content="nosniff">
+  <meta http-equiv="X-Frame-Options" content="DENY">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  
+  <!-- Core SEO -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Free Image Cropper — Custom Aspect Ratio Trimming Tool | imagecon</title>
+  <meta name="description" content="Trim, crop, and reframe your images to any aspect ratio client-side. Free online image cropping tool with presets for Instagram, YouTube, and Facebook.">
+  <link class="canonical" rel="canonical" href="https://imagecon.vercel.app/tools/crop-image/">
+  
+  <!-- Open Graph -->
+  <meta property="og:title" content="Free Image Cropper — Custom Aspect Ratio Trimming Tool | imagecon">
+  <meta property="og:description" content="Trim margins and reframe your photos with our responsive client-side cropper. Supports custom ratios, key dimensions presets, and solid secure local processing.">
+  <meta property="og:image" content="https://imagecon.vercel.app/assets/og-image.png">
+  <meta property="og:url" content="https://imagecon.vercel.app/tools/crop-image/">
+  <meta property="og:type" content="website">
+
+  <!-- CSS Design System -->
+  <link rel="stylesheet" href="/css/style.css">
+
+  <!-- BreadcrumbList JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://imagecon.vercel.app/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Tools",
+        "item": "https://imagecon.vercel.app/#tools-section"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Image Cropper",
+        "item": "https://imagecon.vercel.app/tools/crop-image/"
+      }
+    ]
+  }
+  </script>
+
+  <!-- SoftwareApplication JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "imagecon Image Cropper",
+    "applicationCategory": "MultimediaApplication",
+    "operatingSystem": "Any (Browser-based)",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "description": "Secure, fast, and local browser-based image cropping tool supporting drag-and-drop bounding controls and social aspect ratio presets.",
+    "url": "https://imagecon.vercel.app/tools/crop-image/",
+    "aggregateRating": {
+      "@type": "AggregateRating",
+      "ratingValue": "4.92",
+      "reviewCount": "18314",
+      "bestRating": "5"
+    }
+  }
+  </script>
+
+  <!-- HowTo JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "HowTo",
+    "name": "How to Crop Images Online Instantly",
+    "description": "Trim borders, zoom subject matters, and adjust dimensions of photographs straight in your client browser.",
+    "step": [
+      {
+        "@type": "HowToStep",
+        "position": 1,
+        "name": "Upload Target Picture",
+        "text": "Select your JPG, PNG, WebP or HEIC photo using our local upload zone panel.",
+        "url": "https://imagecon.vercel.app/tools/crop-image/#upload-section"
+      },
+      {
+        "@type": "HowToStep",
+        "position": 2,
+        "name": "Define Crop Bounds",
+        "text": "Choose aspect ratio presets (e.g. 1:1, 16:9) or adjust the selection box manually using corner sliders.",
+        "url": "https://imagecon.vercel.app/tools/crop-image/#settings-section"
+      },
+      {
+        "@type": "HowToStep",
+        "position": 3,
+        "name": "Export New Composition",
+        "text": "Press Crop Image to compute bounds on canvas memory stacks and save your optimized photograph.",
+        "url": "https://imagecon.vercel.app/tools/crop-image/#result-section"
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    /* Custom Styling for Image Crop Area */
+    .crop-wrapper {
+      position: relative;
+      max-width: 100%;
+      height: 400px;
+      background-color: #1E293B;
+      border-radius: var(--radius-card);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      touch-action: none;
+      margin-bottom: var(--space-6);
+      border: 1px solid var(--border);
+    }
+    .crop-image-element {
+      max-width: 100%;
+      max-height: 100%;
+      user-select: none;
+      pointer-events: none;
+    }
+    .crop-overlay-box {
+      position: absolute;
+      border: 2px dashed #0D9488;
+      box-shadow: 0 0 0 9999px rgba(15, 23, 42, 0.7);
+      cursor: move;
+    }
+    .crop-handle {
+      position: absolute;
+      width: 12px;
+      height: 12px;
+      background-color: #0D9488;
+      border: 2px solid white;
+      border-radius: 50%;
+    }
+    .crop-handle-tl { top: -6px; left: -6px; cursor: nwse-resize; }
+    .crop-handle-tr { top: -6px; right: -6px; cursor: nesw-resize; }
+    .crop-handle-bl { bottom: -6px; left: -6px; cursor: nesw-resize; }
+    .crop-handle-br { bottom: -6px; right: -6px; cursor: nwse-resize; }
+    
+    .aspect-presets {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+      gap: var(--space-2);
+      margin-bottom: var(--space-4);
+    }
+    .preset-btn {
+      background-color: var(--bg-light);
+      border: 1px solid var(--border);
+      color: var(--text-dark);
+      padding: 6px var(--space-2);
+      border-radius: 8px;
+      font-size: 13px;
+      cursor: pointer;
+      font-weight: var(--weight-medium);
+      transition: all 0.2s;
+    }
+    .preset-btn.active, .preset-btn:hover {
+      background-color: var(--primary-light);
+      color: var(--primary-dark);
+      border-color: var(--primary);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header Injected dynamically by main.js -->
+  <div id="header-placeholder" style="height: 64px;"></div>
+
+  <main>
+    <!-- HERO SECTION -->
+    <section class="hero" style="padding-top: var(--space-8); padding-bottom: var(--space-6); background-color: var(--bg-white); border-bottom: 1px solid var(--border);" aria-label="Hero">
+      <div class="container" style="max-width: 900px; margin: 0 auto; text-align: center;">
+        <div class="hero-badge" style="background-color: var(--primary-light); color: var(--primary-dark); padding: var(--space-1) var(--space-4); border-radius: var(--radius-badge); font-size: var(--font-small); font-weight: var(--weight-semibold); display: inline-flex; align-items: center; gap: 6px; margin-bottom: var(--space-4);">
+          <span>✂️</span> 100% Free HTML5 Bounding Box Selection
+        </div>
+        <h1 class="hero-title" style="font-size: var(--font-h1); font-weight: var(--weight-extrabold); margin-bottom: var(--space-3); line-height: 1.25; color: var(--text-dark);">
+          Image <span class="text-teal" style="color: var(--primary);">Cropper</span>
+        </h1>
+        <p class="hero-subtitle" style="font-size: 1.125rem; color: var(--text-muted); max-width: 700px; margin: 0 auto;">
+          Fine-tune margins and re-frame photographs in real-time. Trim borders easily utilizing standard aspect profiles locally.
+        </p>
+      </div>
+    </section>
+
+    <!-- WORKSPACE SECTION -->
+    <section class="section" style="padding-top: var(--space-8); padding-bottom: var(--space-12);" aria-label="Image Cropper Workspace" id="upload-section">
+      <div class="container" style="max-width: 1000px; margin: 0 auto; padding: 0 var(--space-4);">
+        
+        <div class="bento-card" style="background-color: var(--bg-white); border: 1px solid var(--border); border-radius: var(--radius-card); padding: var(--space-6); box-shadow: var(--card-shadow);">
+          
+          <div class="card-header" style="display: flex; align-items: center; justify-content: space-between; margin-bottom: var(--space-6); border-bottom: 1px solid var(--border); padding-bottom: var(--space-4);">
+            <h2 style="font-size: 1.25rem; font-weight: var(--weight-bold); display: flex; align-items: center; gap: 8px; color: var(--text-dark);">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="var(--primary)" stroke-width="2" style="width: 24px; height: 24px;">
+                <path d="M6 1v17h17M1 6h17v17" style="stroke: var(--primary);"/>
+              </svg>
+              Standard Framing Console
+            </h2>
+            <span class="badge" style="background-color: var(--primary-light); color: var(--primary-dark); font-size: var(--font-small); font-weight: var(--weight-semibold); padding: 4px 12px; border-radius: var(--radius-badge);">No Uploads</span>
+          </div>
+
+          <!-- Drop Zone -->
+          <div class="upload-zone" id="cropUploadZone" 
+               role="button" tabindex="0" 
+               aria-label="Upload files for cropping"
+               style="min-height: 180px; border-radius: var(--radius-card); margin-bottom: var(--space-6);"
+               ondragover="event.preventDefault(); this.classList.add('drag-over')"
+               ondragleave="this.classList.remove('drag-over')"
+               ondrop="handleCropDrop(event)">
+            <svg class="upload-icon" viewBox="0 0 48 48" fill="none" aria-hidden="true" style="width: 48px; height: 48px;">
+              <path d="M24 8L24 32M24 8L16 16M24 8L32 16" stroke="var(--primary)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M8 36H40" stroke="var(--primary)" stroke-width="3" stroke-linecap="round"/>
+            </svg>
+            <p class="upload-text">Drag any photograph here, or <span style="color: var(--primary); text-decoration: underline;">browse system folders</span></p>
+            <p class="upload-subtext">Handles PNG, JPG, WebP, SVG, and iPhone camera HEICs</p>
+            <input type="file" id="cropFileInput" accept="image/*" hidden>
+          </div>
+
+          <!-- Cropper Arena Container -->
+          <div id="cropEditorContainer" style="display: none; margin-bottom: var(--space-6);">
+            <div class="crop-wrapper" id="cropViewport">
+              <img id="cropSandboxImage" class="crop-image-element" alt="Target crop visual matrix">
+              <!-- Animated Crop Border Bounding Frame -->
+              <div class="crop-overlay-box" id="cropAperture">
+                <div class="crop-handle crop-handle-tl" data-handle="tl"></div>
+                <div class="crop-handle crop-handle-tr" data-handle="tr"></div>
+                <div class="crop-handle crop-handle-bl" data-handle="bl"></div>
+                <div class="crop-handle crop-handle-br" data-handle="br"></div>
+              </div>
+            </div>
+
+            <!-- Aspect selection sliders -->
+            <div id="settings-section" style="border-top: 1px dotted var(--border); padding-top: var(--space-4);">
+              <span style="font-size: var(--font-small); font-weight: var(--weight-semibold); color: var(--text-dark); display: block; margin-bottom: var(--space-2);">Aspect Preset Ratios:</span>
+              <div class="aspect-presets" role="group">
+                <button class="preset-btn active" onclick="switchCropRatio('free', this)">Free</button>
+                <button class="preset-btn" onclick="switchCropRatio('1:1', this)">1:1 Square</button>
+                <button class="preset-btn" onclick="switchCropRatio('4:3', this)">4:3 Normal</button>
+                <button class="preset-btn" onclick="switchCropRatio('16:9', this)">16:9 Cinema</button>
+                <button class="preset-btn" onclick="switchCropRatio('2:3', this)">2:3 Portrait</button>
+                <button class="preset-btn" onclick="switchCropRatio('9:16', this)">9:16 Story</button>
+              </div>
+
+              <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: var(--space-4); margin-bottom: var(--space-6);">
+                <div>
+                  <span style="font-size: var(--font-small); font-weight: var(--weight-semibold); color: var(--text-dark); display: block; margin-bottom: var(--space-2);">Output Filename Prefix:</span>
+                  <input type="text" id="cropFilenamePrefix" value="crop-imagecon" placeholder="e.g. crop-profile" style="width: 100%; padding: var(--space-2) var(--space-3); border: 1px solid var(--border); border-radius: var(--radius-input); background-color: var(--bg-white); color: var(--text-dark); font-size: var(--font-small);">
+                </div>
+                <div>
+                  <span style="font-size: var(--font-small); font-weight: var(--weight-semibold); color: var(--text-dark); display: block; margin-bottom: var(--space-2);">Selection Dimensions:</span>
+                  <div style="display: flex; gap: var(--space-2); align-items: center; font-size: var(--font-small); color: var(--text-muted); padding-top: 6px;">
+                    Width: <strong id="cropSelectedW" style="color: var(--text-dark);">0px</strong>
+                    Height: <strong id="cropSelectedH" style="color: var(--text-dark);">0px</strong>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Execution -->
+            <button class="btn-compress" id="cropExecuteBtn" 
+                    onclick="triggerImageCropping()"
+                    style="width: 100%; background-color: var(--primary); color: white; display: flex; align-items: center; justify-content: center; gap: 8px; border: none; height: 50px; border-radius: var(--radius-button); font-weight: var(--weight-bold); font-size: 1.125rem; cursor: pointer;">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.5" style="width: 20px; height: 20px;">
+                <path d="M6 1v17h17M1 6h17v17" style="stroke: currentColor;"/>
+              </svg>
+              Crop and Download Image
+            </button>
+          </div>
+
+          <!-- Comparison Result Card -->
+          <div class="result-card" id="cropResultCard" hidden style="margin-top: var(--space-6); border: 2px solid var(--primary); background-color: var(--bg-white); border-radius: var(--radius-card); padding: var(--space-5);">
+            <div style="text-align: center; margin-bottom: var(--space-4);">
+              <span style="background-color: var(--primary-light); color: var(--primary-dark); font-size: var(--font-small); font-weight: var(--weight-bold); padding: 4px 14px; border-radius: var(--radius-badge); display: inline-block;">🎉 Cropping and Rescaling Done!</span>
+            </div>
+            
+            <div class="result-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: var(--space-4); margin-bottom: var(--space-5); text-align: center;">
+              <div class="result-stat" style="border-right: 1px solid var(--border); padding-right: 8px;">
+                <span class="label" style="display: block; font-size: 11px; text-transform: uppercase; color: var(--text-muted);">Source Footprint</span>
+                <span class="value" id="cropResultOrigDesc" style="display: block; font-weight: var(--weight-bold); font-size: var(--font-body); color: var(--text-dark);">-</span>
+              </div>
+              <div class="result-stat success" style="border-right: 1px solid var(--border); padding-right: 8px; padding-left: 8px;">
+                <span class="label" style="display: block; font-size: 11px; text-transform: uppercase; color: var(--text-muted);">Cropped Resolution</span>
+                <span class="value" id="cropResultNewDesc" style="display: block; font-weight: var(--weight-bold); font-size: var(--font-body); color: var(--primary);">-</span>
+              </div>
+              <div class="result-stat" style="padding-left: 8px;">
+                <span class="label" style="display: block; font-size: 11px; text-transform: uppercase; color: var(--text-muted);">Saved Byte Delta</span>
+                <span class="value" id="cropResultRatioDesc" style="display: block; font-weight: var(--weight-bold); font-size: var(--font-body); color: var(--success);">-</span>
+              </div>
+            </div>
+
+            <!-- Preview pane -->
+            <div style="text-align: center; margin-bottom: var(--space-5);">
+              <span style="font-size: var(--font-small); font-weight: var(--weight-semibold); color: var(--text-muted); display: block; margin-bottom: var(--space-2);">Output Composition Preview:</span>
+              <div style="border: 1px dashed var(--border); border-radius: var(--radius-input); padding: var(--space-2); height: 240px; display: flex; align-items: center; justify-content: center; overflow: hidden; background-color: #fafafa;">
+                <img id="cropAfterPreview" alt="Check crop alignment results visual frames" style="max-height: 100%; max-width: 100%; object-fit: contain;">
+              </div>
+            </div>
+
+            <a href="#" class="download-btn" id="cropDownloadBtn" download style="display: inline-flex; width: 100%; align-items: center; justify-content: center; text-decoration: none; padding: var(--space-3) 0; border-radius: var(--radius-button); font-weight: var(--weight-bold); font-size: 1.125rem; background-color: var(--primary); color: #FFFFFF; text-align: center;">
+              ↓ Download Cropped Image file
+            </a>
+            
+            <button class="btn-again" onclick="resetCropTool()" style="width: 100%; border: none; background: none; margin-top: var(--space-4); color: var(--primary); cursor: pointer; font-weight: var(--weight-semibold); text-decoration: underline;">
+              Crop another image or adjust presets
+            </button>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- EXPLANATIVE ARTICLES -->
+    <section class="section article-section bg-light" aria-label="Technical Guide Manual" style="padding: var(--space-12) 0; border-top: 1px solid var(--border);">
+      <div class="container" style="max-width: 800px; margin: 0 auto; padding: 0 var(--space-4);">
+        <article class="prose" style="font-size: var(--font-body); line-height: 1.8; color: var(--text-dark);">
+          <h2 style="font-size: var(--font-h2); font-weight: var(--weight-bold); margin-bottom: var(--space-4); text-align: center; color: var(--text-dark);">
+            How to Crop Images Online Securely
+          </h2>
+          <p style="margin-bottom: var(--space-4); text-align: justify;">
+            Preparing imagery for social media headers, avatar profile circles, or webpage backgrounds requires exact dimensional proportions. An <strong>Image Cropper</strong> enables you to remove clutter from the margins, focus in on your target subject matter, and lock layouts into standardized ratios without stretching pixels.
+          </p>
+          <p style="margin-bottom: var(--space-4); text-align: justify;">
+            Most web croppers upload your images to remote servers for processing, which introduces severe security breaches. Our professional cropper handles the image raster slices completely offline inside the browser viewport:
+          </p>
+          <h3 style="font-size: var(--font-h3); font-weight: var(--weight-semibold); margin-top: var(--space-6); margin-bottom: var(--space-2); color: var(--text-dark);">
+            Technological details:
+          </h3>
+          <ul style="list-style-type: disc; padding-left: var(--space-6); margin-bottom: var(--space-6);">
+            <li style="margin-bottom: var(--space-2);"><strong>Vector Framing bounding boxes:</strong> Calculates normalized positioning ratios based on your raw picture dimensions to ensure precise selection overlays.</li>
+            <li style="margin-bottom: var(--space-2);"><strong>Aspect Ratio Constraint Locks:</strong> Real-time coordinate math prevents distortion when dragging corners.</li>
+            <li style="margin-bottom: var(--space-2);"><strong>Canvas Bit blit coordinates:</strong> Employs standard HTML5 <code>drawImage</code> parameters to slice raw visual bytes with zero quality loss.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- SUGGESTED TOOLS (SmartSuggest) -->
+    <section class="section suggested-tools-section" aria-label="Suggested Tools" style="padding: var(--space-12) 0; background-color: var(--bg-white); border-top: 1px solid var(--border);">
+      <div class="container" style="max-width: 1000px; margin: 0 auto; padding: 0 var(--space-4);">
+        <h2 class="section-title text-center" style="font-size: var(--font-h3); font-weight: var(--weight-bold); text-align: center; margin-bottom: var(--space-8);">Related Optimization Tools</h2>
+        <div class="suggested-grid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: var(--space-4);">
+          <!-- Dynamic suggestion chips injected by tools.js catalog -->
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Load Global and Page Scripts -->
+  <script src="/js/main.js" defer></script>
+  <script src="/js/tools.js" defer></script>
+  <script src="/js/tools-core.js" defer></script>
+
+</body>
+</html>

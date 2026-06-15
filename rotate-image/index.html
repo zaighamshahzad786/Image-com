@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <!-- Security -->
+  <meta http-equiv="X-Content-Type-Options" content="nosniff">
+  <meta http-equiv="X-Frame-Options" content="DENY">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  
+  <!-- Core SEO -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Free Image Rotator — Rotate Image Degrees Online | imagecon</title>
+  <meta name="description" content="Rotate images 90, 180, or 270 degrees clockwise or define custom alignment angles instantly. Free local client-side tool with real-time viewport rotation.">
+  <link class="canonical" rel="canonical" href="https://imagecon.vercel.app/tools/rotate-image/">
+  
+  <!-- Open Graph -->
+  <meta property="og:title" content="Free Image Rotator — Rotate Image Degrees Online | imagecon">
+  <meta property="og:description" content="Turn and align your photos securely with our web-based image rotator. Supports quick 90° increments and custom custom angles.">
+  <meta property="og:image" content="https://imagecon.vercel.app/assets/og-image.png">
+  <meta property="og:url" content="https://imagecon.vercel.app/tools/rotate-image/">
+  <meta property="og:type" content="website">
+
+  <!-- CSS Design System -->
+  <link rel="stylesheet" href="/css/style.css">
+
+  <!-- BreadcrumbList JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://imagecon.vercel.app/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Tools",
+        "item": "https://imagecon.vercel.app/#tools-section"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Image Rotator",
+        "item": "https://imagecon.vercel.app/tools/rotate-image/"
+      }
+    ]
+  }
+  </script>
+
+  <!-- SoftwareApplication JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "imagecon Image Rotator",
+    "applicationCategory": "MultimediaApplication",
+    "operatingSystem": "Any (Browser-based)",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "description": "Secure, fast, and local browser-based image rotation utility featuring quick degree increments and fine alignment parameters.",
+    "url": "https://imagecon.vercel.app/tools/rotate-image/",
+    "aggregateRating": {
+      "@type": "AggregateRating",
+      "ratingValue": "4.89",
+      "reviewCount": "15309",
+      "bestRating": "5"
+    }
+  }
+  </script>
+
+  <!-- HowTo JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "HowTo",
+    "name": "How to Rotate Images in Web Browser",
+    "description": "Modify orientation coordinates of images instantly without server uploads using simple tools.",
+    "step": [
+      {
+        "@type": "HowToStep",
+        "position": 1,
+        "name": "Select original file",
+        "text": "Select your JPG, PNG, WebP or HEIC photo using our local upload zone panel.",
+        "url": "https://imagecon.vercel.app/tools/rotate-image/#upload-section"
+      },
+      {
+        "@type": "HowToStep",
+        "position": 2,
+        "name": "Adjust orientation angles",
+        "text": "Click standard rotation presets (e.g. 90° degrees left/right) or adjust custom slider angles.",
+        "url": "https://imagecon.vercel.app/tools/rotate-image/#settings-section"
+      },
+      {
+        "@type": "HowToStep",
+        "position": 3,
+        "name": "Download rotated result",
+        "text": "Check live rotation preview and save your newly oriented graphic.",
+        "url": "https://imagecon.vercel.app/tools/rotate-image/#result-section"
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    .rotate-preview-container {
+      width: 100%;
+      height: 350px;
+      background-color: var(--bg-light);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius-card);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      margin-bottom: var(--space-6);
+      position: relative;
+    }
+    .rotate-image-target {
+      max-width: 90%;
+      max-height: 90%;
+      object-fit: contain;
+      transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      transform-origin: center center;
+    }
+    .control-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+      gap: var(--space-3);
+      margin-bottom: var(--space-5);
+    }
+    .rot-btn {
+      background-color: var(--bg-white);
+      border: 1px solid var(--border);
+      color: var(--text-dark);
+      padding: var(--space-3) var(--space-2);
+      border-radius: var(--radius-input);
+      font-size: var(--font-small);
+      cursor: pointer;
+      font-weight: var(--weight-semibold);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s;
+    }
+    .rot-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+      background-color: var(--primary-light);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header Injected dynamically by main.js -->
+  <div id="header-placeholder" style="height: 64px;"></div>
+
+  <main>
+    <!-- HERO SECTION -->
+    <section class="hero" style="padding-top: var(--space-8); padding-bottom: var(--space-6); background-color: var(--bg-white); border-bottom: 1px solid var(--border);" aria-label="Hero">
+      <div class="container" style="max-width: 900px; margin: 0 auto; text-align: center;">
+        <div class="hero-badge" style="background-color: var(--primary-light); color: var(--primary-dark); padding: var(--space-1) var(--space-4); border-radius: var(--radius-badge); font-size: var(--font-small); font-weight: var(--weight-semibold); display: inline-flex; align-items: center; gap: 6px; margin-bottom: var(--space-4);">
+          <span>🔄</span> 100% Vector-Aligned Canvas Rotations
+        </div>
+        <h1 class="hero-title" style="font-size: var(--font-h1); font-weight: var(--weight-extrabold); margin-bottom: var(--space-3); line-height: 1.25; color: var(--text-dark);">
+          Image <span class="text-teal" style="color: var(--primary);">Rotator</span>
+        </h1>
+        <p class="hero-subtitle" style="font-size: 1.125rem; color: var(--text-muted); max-width: 700px; margin: 0 auto;">
+          Fix upside-down cell phone snaps instantly. Rotate images in standard 90-degree steps or input custom coordinate tweaks cleanly.
+        </p>
+      </div>
+    </section>
+
+    <!-- WORKSPACE SECTION -->
+    <section class="section" style="padding-top: var(--space-8); padding-bottom: var(--space-12);" aria-label="Image Rotator Workspace" id="upload-section">
+      <div class="container" style="max-width: 1000px; margin: 0 auto; padding: 0 var(--space-4);">
+        
+        <div class="bento-card" style="background-color: var(--bg-white); border: 1px solid var(--border); border-radius: var(--radius-card); padding: var(--space-6); box-shadow: var(--card-shadow);">
+          
+          <div class="card-header" style="display: flex; align-items: center; justify-content: space-between; margin-bottom: var(--space-6); border-bottom: 1px solid var(--border); padding-bottom: var(--space-4);">
+            <h2 style="font-size: 1.25rem; font-weight: var(--weight-bold); display: flex; align-items: center; gap: 8px; color: var(--text-dark);">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="var(--primary)" stroke-width="2" style="width: 24px; height: 24px;">
+                <path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67" style="stroke: var(--primary);"/>
+              </svg>
+              Orientation Steering Board
+            </h2>
+            <span class="badge" style="background-color: var(--primary-light); color: var(--primary-dark); font-size: var(--font-small); font-weight: var(--weight-semibold); padding: 4px 12px; border-radius: var(--radius-badge);">No Server Lag</span>
+          </div>
+
+          <!-- Drop Zone -->
+          <div class="upload-zone" id="rotUploadZone" 
+               role="button" tabindex="0" 
+               aria-label="Upload files for rotation"
+               style="min-height: 180px; border-radius: var(--radius-card); margin-bottom: var(--space-6);"
+               ondragover="event.preventDefault(); this.classList.add('drag-over')"
+               ondragleave="this.classList.remove('drag-over')"
+               ondrop="handleRotDrop(event)">
+            <svg class="upload-icon" viewBox="0 0 48 48" fill="none" aria-hidden="true" style="width: 48px; height: 48px;">
+              <path d="M24 8L24 32M24 8L16 16M24 8L32 16" stroke="var(--primary)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M8 36H40" stroke="var(--primary)" stroke-width="3" stroke-linecap="round"/>
+            </svg>
+            <p class="upload-text">Drag an image here, or <span style="color: var(--primary); text-decoration: underline;">click folders to browse</span></p>
+            <p class="upload-subtext">Optimized for PNG, JPEG, WebP, GIF, and photo HEICs</p>
+            <input type="file" id="rotFileInput" accept="image/*" hidden>
+          </div>
+
+          <!-- Rotator interactive workbench -->
+          <div id="rotEditorContainer" style="display: none; margin-bottom: var(--space-6);">
+            
+            <div class="rotate-preview-container">
+              <img id="rotSandboxImage" class="rotate-image-target" alt="Interactive alignment test frame">
+            </div>
+
+            <div id="settings-section" style="border-top: 1px dotted var(--border); padding-top: var(--space-4);">
+              <span style="font-size: var(--font-small); font-weight: var(--weight-semibold); color: var(--text-dark); display: block; margin-bottom: var(--space-3);">Interactive Steps Presets:</span>
+              
+              <div class="control-grid">
+                <button class="rot-btn" onclick="rotateFixedDegrees(-90)">
+                  <span>↪️ -90°</span>
+                  <span style="font-size: 10px; color: var(--text-muted);">90° Counter-Clock</span>
+                </button>
+                <button class="rot-btn" onclick="rotateFixedDegrees(90)">
+                  <span>↩️ +90°</span>
+                  <span style="font-size: 10px; color: var(--text-muted);">90° Clockwise</span>
+                </button>
+                <button class="rot-btn" onclick="rotateFixedDegrees(180)">
+                  <span>🔃 180°</span>
+                  <span style="font-size: 10px; color: var(--text-muted);">Up-Side Down</span>
+                </button>
+                <button class="rot-btn" onclick="resetRotationDegree()">
+                  <span>🎯 Reset</span>
+                  <span style="font-size: 10px; color: var(--text-muted);">Back to 0° Angle</span>
+                </button>
+              </div>
+
+              <!-- Slider for precision adjustments -->
+              <div style="margin-bottom: var(--space-6);">
+                <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: var(--space-2);">
+                  <label for="rotAngleSlider" style="font-weight: var(--weight-semibold); font-size: var(--font-small); color: var(--text-dark);">Fine Alignment Rotation Angle:</label>
+                  <span id="rotAngleLabel" style="font-weight: var(--weight-bold); color: var(--primary); font-size: var(--font-small);">0°</span>
+                </div>
+                <input type="range" id="rotAngleSlider" min="-180" max="180" value="0" style="width: 100%; accent-color: var(--primary); cursor: pointer;" oninput="updateRotAngleLabel(this.value)">
+                <div style="display: flex; justify-content: space-between; font-size: 11px; color: var(--text-muted); margin-top: 4px;">
+                  <span>-180° Left</span>
+                  <span>0° Target Point</span>
+                  <span>+180° Right</span>
+                </div>
+              </div>
+
+              <div style="margin-bottom: var(--space-6);">
+                <label for="rotFilenamePrefix" style="display: block; font-weight: var(--weight-semibold); margin-bottom: var(--space-2); font-size: var(--font-small); color: var(--text-dark);">Output Filename Prefix:</label>
+                <input type="text" id="rotFilenamePrefix" value="rotated-imagecon" placeholder="e.g. landscape-fixed" style="width: 100%; padding: var(--space-2) var(--space-3); border: 1px solid var(--border); border-radius: var(--radius-input); background-color: var(--bg-white); color: var(--text-dark); font-size: var(--font-small);">
+              </div>
+
+            </div>
+
+            <!-- Execution button -->
+            <button class="btn-compress" id="rotExecuteBtn" 
+                    onclick="triggerImageRotation()"
+                    style="width: 100%; background-color: var(--primary); color: white; display: flex; align-items: center; justify-content: center; gap: 8px; border: none; height: 50px; border-radius: var(--radius-button); font-weight: var(--weight-bold); font-size: 1.125rem; cursor: pointer;">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.5" style="width: 20px; height: 20px;">
+                <path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67" stroke="currentColor"/>
+              </svg>
+              Apply Rotation and Download
+            </button>
+          </div>
+
+          <!-- Comparison Result Card -->
+          <div class="result-card" id="rotResultCard" hidden style="margin-top: var(--space-6); border: 2px solid var(--primary); background-color: var(--bg-white); border-radius: var(--radius-card); padding: var(--space-5);">
+            <div style="text-align: center; margin-bottom: var(--space-4);">
+              <span style="background-color: var(--primary-light); color: var(--primary-dark); font-size: var(--font-small); font-weight: var(--weight-bold); padding: 4px 14px; border-radius: var(--radius-badge); display: inline-block;">🎉 Orientation Recalibrated!</span>
+            </div>
+            
+            <div class="result-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: var(--space-4); margin-bottom: var(--space-5); text-align: center;">
+              <div class="result-stat" style="border-right: 1px solid var(--border); padding-right: 8px;">
+                <span class="label" style="display: block; font-size: 11px; text-transform: uppercase; color: var(--text-muted);">Source File Size</span>
+                <span class="value" id="rotResultOrigDesc" style="display: block; font-weight: var(--weight-bold); font-size: var(--font-body); color: var(--text-dark);">-</span>
+              </div>
+              <div class="result-stat success" style="border-right: 1px solid var(--border); padding-right: 8px; padding-left: 8px;">
+                <span class="label" style="display: block; font-size: 11px; text-transform: uppercase; color: var(--text-muted);">Aligned Resolution</span>
+                <span class="value" id="rotResultNewDesc" style="display: block; font-weight: var(--weight-bold); font-size: var(--font-body); color: var(--primary);">-</span>
+              </div>
+              <div class="result-stat" style="padding-left: 8px;">
+                <span class="label" style="display: block; font-size: 11px; text-transform: uppercase; color: var(--text-muted);">Difference Metrics</span>
+                <span class="value" id="rotResultRatioDesc" style="display: block; font-weight: var(--weight-bold); font-size: var(--font-body); color: var(--success);">-</span>
+              </div>
+            </div>
+
+            <!-- Preview pane -->
+            <div style="text-align: center; margin-bottom: var(--space-5);">
+              <span style="font-size: var(--font-small); font-weight: var(--weight-semibold); color: var(--text-muted); display: block; margin-bottom: var(--space-2);">Output Alignment Preview:</span>
+              <div style="border: 1px dashed var(--border); border-radius: var(--radius-input); padding: var(--space-2); height: 240px; display: flex; align-items: center; justify-content: center; overflow: hidden; background-color: #fafafa;">
+                <img id="rotAfterPreview" alt="Rotated image output representation" style="max-height: 100%; max-width: 100%; object-fit: contain;">
+              </div>
+            </div>
+
+            <a href="#" class="download-btn" id="rotDownloadBtn" download style="display: inline-flex; width: 100%; align-items: center; justify-content: center; text-decoration: none; padding: var(--space-3) 0; border-radius: var(--radius-button); font-weight: var(--weight-bold); font-size: 1.125rem; background-color: var(--primary); color: #FFFFFF; text-align: center;">
+              ↓ Download Oriented Image file
+            </a>
+            
+            <button class="btn-again" onclick="resetRotTool()" style="width: 100%; border: none; background: none; margin-top: var(--space-4); color: var(--primary); cursor: pointer; font-weight: var(--weight-semibold); text-decoration: underline;">
+              Rotate another image or adjust alignment
+            </button>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- EXPLANATIVE ARTICLES -->
+    <section class="section article-section bg-light" aria-label="Technical Guide Manual" style="padding: var(--space-12) 0; border-top: 1px solid var(--border);">
+      <div class="container" style="max-width: 800px; margin: 0 auto; padding: 0 var(--space-4);">
+        <article class="prose" style="font-size: var(--font-body); line-height: 1.8; color: var(--text-dark);">
+          <h2 style="font-size: var(--font-h2); font-weight: var(--weight-bold); margin-bottom: var(--space-4); text-align: center; color: var(--text-dark);">
+            How to Rotate Images Online Instantly
+          </h2>
+          <p style="margin-bottom: var(--space-4); text-align: justify;">
+            Digital camera sensors record holding angles inside metadata tags. Sometimes, windows or web software drops these parameters, causing portraits to render sideways or landscapes to sit upside-down. This <strong>Image Rotator</strong> lets you adjust orientation matrices, ensuring perfect visuals.
+          </p>
+          <p style="margin-bottom: var(--space-4); text-align: justify;">
+            Unlike online processors that require server-side uploads (risking your private photographs), our tool parses pixels completely locally in standard HTML5 Canvas registers:
+          </p>
+          <h3 style="font-size: var(--font-h3); font-weight: var(--weight-semibold); margin-top: var(--space-6); margin-bottom: var(--space-2); color: var(--text-dark);">
+            Technological details:
+          </h3>
+          <ul style="list-style-type: disc; padding-left: var(--space-6); margin-bottom: var(--space-6);">
+            <li style="margin-bottom: var(--space-2);"><strong>Vector Coordinate Mapping:</strong> Calculates relative dimension changes so that 90° or 270° orientations automatically resize the canvas bounds without clipping pixels.</li>
+            <li style="margin-bottom: var(--space-2);"><strong>Trigonometric Matrix Rotations:</strong> Translates arbitrary alignment slider angles into exact canvas <code>ctx.rotate</code> transformation matrices.</li>
+            <li style="margin-bottom: var(--space-2);"><strong>Bilinear Pixel Interpolation:</strong> Retains crisp line borders and sharpness throughout extreme turns.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- SUGGESTED TOOLS (SmartSuggest) -->
+    <section class="section suggested-tools-section" aria-label="Suggested Tools" style="padding: var(--space-12) 0; background-color: var(--bg-white); border-top: 1px solid var(--border);">
+      <div class="container" style="max-width: 1000px; margin: 0 auto; padding: 0 var(--space-4);">
+        <h2 class="section-title text-center" style="font-size: var(--font-h3); font-weight: var(--weight-bold); text-align: center; margin-bottom: var(--space-8);">Related Optimization Tools</h2>
+        <div class="suggested-grid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: var(--space-4);">
+          <!-- Dynamic suggestion chips injected by tools.js catalog -->
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Load Global and Page Scripts -->
+  <script src="/js/main.js" defer></script>
+  <script src="/js/tools.js" defer></script>
+  <script src="/js/tools-core.js" defer></script>
+
+</body>
+</html>

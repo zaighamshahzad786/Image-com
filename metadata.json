@@ -1,0 +1,6 @@
+{
+  "name": "imagecon",
+  "description": "Free web-based image compression and conversion tool. Compress, convert, and optimize images dynamically in your browser.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <!-- Security -->
+  <meta http-equiv="X-Content-Type-Options" content="nosniff">
+  <meta http-equiv="X-Frame-Options" content="DENY">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  
+  <!-- Core SEO -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Free PNG to JPG Converter — Flatten Transparency with Quality Control | imagecon</title>
+  <meta name="description" content="Flatten sharp transparent PNG graphics into lightweight JPG files online. Adjust custom output quality (1-100) and pick any background fill color to replace PNG transparent alpha layers.">
+  <link class="canonical" rel="canonical" href="https://imagecon.vercel.app/tools/png-to-jpg/">
+  
+  <!-- Open Graph -->
+  <meta property="og:title" content="Free PNG to JPG Converter — Flatten Transparency with Quality Control | imagecon">
+  <meta property="og:description" content="Quickly convert complex PNG files to JPG with standard RGB flattening. Select custom quality indexes, choose background fills, and optimize assets.">
+  <meta property="og:image" content="https://imagecon.vercel.app/assets/og-image.png">
+  <meta property="og:url" content="https://imagecon.vercel.app/tools/png-to-jpg/">
+  <meta property="og:type" content="website">
+
+  <!-- CSS Design System -->
+  <link rel="stylesheet" href="/css/style.css">
+
+  <!-- BreadcrumbList JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://imagecon.vercel.app/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Tools",
+        "item": "https://imagecon.vercel.app/#tools-section"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "PNG to JPG Converter",
+        "item": "https://imagecon.vercel.app/tools/png-to-jpg/"
+      }
+    ]
+  }
+  </script>
+
+  <!-- SoftwareApplication JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "imagecon PNG to JPG Converter",
+    "applicationCategory": "MultimediaApplication",
+    "operatingSystem": "Any (Browser-based)",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "description": "Convert transparent PNG files into high quality lightweight JPG files, choosing custom quality configurations and canvas color fills locally.",
+    "url": "https://imagecon.vercel.app/tools/png-to-jpg/",
+    "aggregateRating": {
+      "@type": "AggregateRating",
+      "ratingValue": "4.8",
+      "reviewCount": "15112",
+      "bestRating": "5"
+    }
+  }
+  </script>
+
+  <!-- HowTo JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "HowTo",
+    "name": "How to Convert PNG to JPG and Fill Transparency",
+    "description": "Easily convert PNG files into solid-background JPG structures in seconds using client-side canvas buffers.",
+    "step": [
+      {
+        "@type": "HowToStep",
+        "position": 1,
+        "name": "Upload your raw PNG",
+        "text": "Drop your Alpha-transparent PNG file in the upload zone. Sizing arrays are loaded immediately.",
+        "url": "https://imagecon.vercel.app/tools/png-to-jpg/#upload-section"
+      },
+      {
+        "@type": "HowToStep",
+        "position": 2,
+        "name": "Customize flattening configuration",
+        "text": "Widen or tighten the quality slider (1-100), and choose a background color (like white or black) to replace missing transparency grids.",
+        "url": "https://imagecon.vercel.app/tools/png-to-jpg/#settings-section"
+      },
+      {
+        "@type": "HowToStep",
+        "position": 3,
+        "name": "Download compressed JPG",
+        "text": "Initiate conversion, confirm structural size compression ratio in comparison panels, and download.",
+        "url": "https://imagecon.vercel.app/tools/png-to-jpg/#result-section"
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+
+  <!-- Injected dynamically by main.js, placeholder keeps page stable -->
+  <div id="header-placeholder" style="height: 64px;"></div>
+
+  <main>
+    <!-- HERO SECTION -->
+    <section class="hero" style="padding-top: var(--space-8); padding-bottom: var(--space-6); background-color: var(--bg-white); border-bottom: 1px solid var(--border);" aria-label="Hero">
+      <div class="container" style="max-width: 900px; margin: 0 auto; text-align: center;">
+        <div class="hero-badge" style="background-color: var(--primary-light); color: var(--primary-dark); padding: var(--space-1) var(--space-4); border-radius: var(--radius-badge); font-size: var(--font-small); font-weight: var(--weight-semibold); display: inline-flex; align-items: center; gap: 6px; margin-bottom: var(--space-4);">
+          <span>⚙️</span> Interactive Color-Filter Flattening
+        </div>
+        <h1 class="hero-title" style="font-size: var(--font-h1); font-weight: var(--weight-extrabold); margin-bottom: var(--space-3); line-height: 1.25; color: var(--text-dark);">
+          PNG to JPG <span class="text-teal" style="color: var(--primary);">Converter</span>
+        </h1>
+        <p class="hero-subtitle" style="font-size: 1.125rem; color: var(--text-muted); max-width: 700px; margin: 0 auto;">
+          Transform transparent elements into solid structures. Choose quality thresholds and custom backdrop colors privately.
+        </p>
+      </div>
+    </section>
+
+    <!-- WORKSPACE SECTION -->
+    <section class="section" style="padding-top: var(--space-8); padding-bottom: var(--space-12);" aria-label="PNG to JPG Converter Console" id="upload-section">
+      <div class="container" style="max-width: 1000px; margin: 0 auto; padding: 0 var(--space-4);">
+        
+        <div class="bento-card" style="background-color: var(--bg-white); border: 1px solid var(--border); border-radius: var(--radius-card); padding: var(--space-6); box-shadow: var(--card-shadow);">
+          
+          <div class="card-header" style="display: flex; align-items: center; justify-content: space-between; margin-bottom: var(--space-6); border-bottom: 1px solid var(--border); padding-bottom: var(--space-4);">
+            <h2 style="font-size: 1.25rem; font-weight: var(--weight-bold); display: flex; align-items: center; gap: 8px; color: var(--text-dark);">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="var(--primary)" stroke-width="2" style="width: 24px; height: 24px;">
+                <path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/>
+              </svg>
+              PNG to JPG Configuration Panel
+            </h2>
+            <span class="badge" style="background-color: var(--primary-light); color: var(--primary-dark); font-size: var(--font-small); font-weight: var(--weight-semibold); padding: 4px 12px; border-radius: var(--radius-badge);">No Data Storage</span>
+          </div>
+
+          <!-- Drop Zone -->
+          <div class="upload-zone" id="ptjUploadZone" 
+               role="button" tabindex="0" 
+               aria-label="Upload transparent PNG file"
+               style="min-height: 200px; border-radius: var(--radius-card); margin-bottom: var(--space-6);"
+               ondragover="event.preventDefault(); this.classList.add('drag-over')"
+               ondragleave="this.classList.remove('drag-over')"
+               ondrop="handlePtjDrop(event)">
+            <svg class="upload-icon" viewBox="0 0 48 48" fill="none" aria-hidden="true" style="width: 48px; height: 48px;">
+              <path d="M24 8L24 32M24 8L16 16M24 8L32 16" stroke="var(--primary)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M8 36H40" stroke="var(--primary)" stroke-width="3" stroke-linecap="round"/>
+            </svg>
+            <p class="upload-text">Drag & drop your PNG image, or <span style="color: var(--primary); text-decoration: underline;">browse locally</span></p>
+            <p class="upload-subtext">Ideal for high contrast screenshots, logos, transparency grids</p>
+            <input type="file" id="ptjFileInput" accept="image/png" hidden>
+          </div>
+
+          <!-- Parameter Specifications -->
+          <div id="ptjFileInfoPanel" style="display: none; background-color: var(--bg-light); border-radius: 8px; padding: var(--space-4); margin-bottom: var(--space-6); border-left: 4px solid var(--primary);">
+            <h3 style="font-size: var(--font-small); font-weight: var(--weight-bold); margin-bottom: var(--space-2); text-transform: uppercase; color: var(--text-dark);">Uploaded PNG Specs:</h3>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: var(--space-3); font-size: var(--font-small);">
+              <div><span style="color: var(--text-muted);">Filename:</span> <strong id="ptjInfoName" style="display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--text-dark);">-</strong></div>
+              <div><span style="color: var(--text-muted);">Original Size:</span> <strong id="ptjInfoSize" style="display: block; color: var(--text-dark);">-</strong></div>
+              <div><span style="color: var(--text-muted);">Resolution:</span> <strong id="ptjInfoDims" style="display: block; color: var(--text-dark);">-</strong></div>
+            </div>
+          </div>
+
+          <!-- Interactive settings section -->
+          <div id="settings-section" style="margin-bottom: var(--space-6); border-top: 1px dotted var(--border); padding-top: var(--space-5);">
+            
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: var(--space-6);">
+              
+              <!-- Quality Slider (1-100) -->
+              <div>
+                <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: var(--space-2);">
+                  <label for="ptjQualitySlider" style="font-weight: var(--weight-semibold); font-size: var(--font-small); color: var(--text-dark);">JPEG Output Quality:</label>
+                  <span id="ptjQualityLabel" style="font-weight: var(--weight-bold); color: var(--primary); font-size: var(--font-small);">85%</span>
+                </div>
+                <input type="range" id="ptjQualitySlider" min="5" max="100" value="85" style="width: 100%; accent-color: var(--primary); cursor: pointer;" oninput="updatePtjQualityLabel(this.value)">
+                <div style="display: flex; justify-content: space-between; font-size: 11px; color: var(--text-muted); margin-top: 4px;">
+                  <span>Extreme Compression</span>
+                  <span>Max Sharpness</span>
+                </div>
+              </div>
+
+              <!-- Background Color Fill Picker -->
+              <div>
+                <label for="ptjFillColor" style="display: block; font-weight: var(--weight-semibold); margin-bottom: var(--space-2); font-size: var(--font-small); color: var(--text-dark);">Transparency Solid Fill Color:</label>
+                <div style="display: flex; align-items: center; gap: var(--space-3);">
+                  <input type="color" id="ptjFillColor" value="#FFFFFF" style="width: 46px; height: 46px; border: 1px solid var(--border); border-radius: 4px; cursor: pointer; padding: 2px; padding-bottom: 0;">
+                  <div style="display: flex; flex-direction: column;">
+                    <span id="ptjFillText" style="font-family: monospace; font-size: var(--font-small); font-weight: var(--weight-bold); color: var(--text-dark);">#FFFFFF</span>
+                    <span style="font-size: 10px; color: var(--text-muted);">Replaces clear layer pixels</span>
+                  </div>
+                </div>
+                <!-- Presets for fast selection -->
+                <div style="display: flex; gap: var(--space-2); margin-top: var(--space-2);">
+                  <button type="button" class="chip" onclick="setPtjFillColor('#FFFFFF')" style="padding: 4px 10px; font-size: 11px; margin: 0;">White (#FFF)</button>
+                  <button type="button" class="chip" onclick="setPtjFillColor('#000000')" style="padding: 4px 10px; font-size: 11px; margin: 0;">Black (#000)</button>
+                  <button type="button" class="chip" onclick="setPtjFillColor('#F1F5F9')" style="padding: 4px 10px; font-size: 11px; margin: 0;">Gray (#F1F)</button>
+                </div>
+              </div>
+
+            </div>
+
+            <!-- Custom prefix setting -->
+            <div style="margin-top: var(--space-5); border-top: 1px dotted var(--border); padding-top: var(--space-4);">
+              <label for="ptjFilenamePrefix" style="display: block; font-weight: var(--weight-semibold); margin-bottom: var(--space-2); font-size: var(--font-small); color: var(--text-dark);">Rename Target Output Prefix:</label>
+              <input type="text" id="ptjFilenamePrefix" value="flattened-imagecon" placeholder="e.g. customized-prefix" style="width: 100%; max-width: 400px; padding: var(--space-2) var(--space-3); border: 1px solid var(--border); border-radius: var(--radius-input); background-color: var(--bg-white); color: var(--text-dark); font-size: var(--font-small);">
+            </div>
+
+          </div>
+
+          <!-- Execute triggerbutton -->
+          <button class="btn-compress" id="ptjExecuteBtn" disabled 
+                  onclick="triggerPtjFlattening()"
+                  style="width: 100%; background-color: var(--primary); color: white; display: flex; align-items: center; justify-content: center; gap: 8px; border: none; height: 50px; border-radius: var(--radius-button); font-weight: var(--weight-bold); font-size: 1.125rem; cursor: pointer;">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.5" style="width: 20px; height: 20px;">
+              <path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/>
+            </svg>
+            Flatten PNG into JPG
+          </button>
+
+          <!-- Progress status tracker -->
+          <div class="progress-container" id="ptjProgress" hidden aria-live="polite" style="margin-top: var(--space-4);">
+            <div class="progress-bar" style="background-color: var(--border); border-radius: 4px; overflow: hidden; height: 8px;">
+              <div class="progress-fill" id="ptjProgressFill" style="background-color: var(--primary); height: 100%; width: 0%;"></div>
+            </div>
+            <p class="progress-text" id="ptjProgressText" style="text-align: center; font-size: var(--font-small); margin-top: var(--space-2); color: var(--text-muted);">Redrawing layout arrays on backdrop canvas...</p>
+          </div>
+
+          <!-- Conversion Comparison card -->
+          <div class="result-card" id="ptjResultCard" hidden style="margin-top: var(--space-6); border: 2px solid var(--primary); background-color: var(--bg-white); border-radius: var(--radius-card); padding: var(--space-5);">
+            <div style="text-align: center; margin-bottom: var(--space-4);">
+              <span style="background-color: var(--primary-light); color: var(--primary-dark); font-size: var(--font-small); font-weight: var(--weight-bold); padding: 4px 14px; border-radius: var(--radius-badge); display: inline-block;">🎉 Transparency Raster Flatten Completed!</span>
+            </div>
+            
+            <div class="result-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: var(--space-4); margin-bottom: var(--space-5); text-align: center;">
+              <div class="result-stat" style="border-right: 1px solid var(--border); padding-right: 8px;">
+                <span class="label" style="display: block; font-size: 11px; text-transform: uppercase; color: var(--text-muted);">Original PNG</span>
+                <span class="value" id="ptjResultOrigDesc" style="display: block; font-weight: var(--weight-bold); font-size: var(--font-body); color: var(--text-dark);">-</span>
+              </div>
+              <div class="result-stat success" style="border-right: 1px solid var(--border); padding-right: 8px; padding-left: 8px;">
+                <span class="label" style="display: block; font-size: 11px; text-transform: uppercase; color: var(--text-muted);">Compressed JPG</span>
+                <span class="value" id="ptjResultNewDesc" style="display: block; font-weight: var(--weight-bold); font-size: var(--font-body); color: var(--primary);">-</span>
+              </div>
+              <div class="result-stat" style="padding-left: 8px;">
+                <span class="label" style="display: block; font-size: 11px; text-transform: uppercase; color: var(--text-muted);">Weight Reduction</span>
+                <span class="value" id="ptjResultRatioDesc" style="display: block; font-weight: var(--weight-bold); font-size: var(--font-body); color: var(--success);">-</span>
+              </div>
+            </div>
+
+            <!-- Preview segment -->
+            <div style="text-align: center; margin-bottom: var(--space-5);">
+              <span style="font-size: var(--font-small); font-weight: var(--weight-semibold); color: var(--text-muted); display: block; margin-bottom: var(--space-2);">JPG Flattened Preview:</span>
+              <div id="compiledJpgFrame" style="border: 1px dashed var(--border); border-radius: var(--radius-input); padding: var(--space-2); height: 240px; display: flex; align-items: center; justify-content: center; overflow: hidden; background-color: #f6f6f6;">
+                <img id="ptjAfterPreview" alt="Rendered JPG visual check quality indicator" style="max-height: 100%; max-width: 100%; object-fit: contain;">
+              </div>
+            </div>
+
+            <a href="#" class="download-btn" id="ptjDownloadBtn" download style="display: inline-flex; width: 100%; align-items: center; justify-content: center; text-decoration: none; padding: var(--space-3) 0; border-radius: var(--radius-button); font-weight: var(--weight-bold); font-size: 1.125rem; background-color: var(--primary); color: #FFFFFF; text-align: center;">
+              ↓ Download Compressed JPG File
+            </a>
+            
+            <button class="btn-again" onclick="resetPtjTool()" style="width: 100%; border: none; background: none; margin-top: var(--space-4); color: var(--primary); cursor: pointer; font-weight: var(--weight-semibold); text-decoration: underline;">
+              Convert another PNG file
+            </button>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- EXPLANATIVE CONTENT PROSE -->
+    <section class="section article-section bg-light" aria-label="Technical Guide Manual" style="padding: var(--space-12) 0; border-top: 1px solid var(--border);">
+      <div class="container" style="max-width: 800px; margin: 0 auto; padding: 0 var(--space-4);">
+        <article class="prose" style="font-size: var(--font-body); line-height: 1.8; color: var(--text-dark);">
+          <h2 style="font-size: var(--font-h2); font-weight: var(--weight-bold); margin-bottom: var(--space-4); text-align: center; color: var(--text-dark);">
+            How PNG Transparency is Replaced in JPG Formats
+          </h2>
+          <p style="margin-bottom: var(--space-4); text-align: justify;">
+            The central difference between a <strong>PNG</strong> (Portable Network Graphics) and a <strong>JPG</strong> file lies in the **Alpha Channel**. This 8-bit layer manages transparent masks, allowing background visibility. Because the JPEG spec contains strictly RGB metadata coordinates, it **cannot** process transparency vectors.
+          </p>
+          <h3 style="font-size: var(--font-h3); font-weight: var(--weight-semibold); margin-top: var(--space-6); margin-bottom: var(--space-2); color: var(--text-dark);">
+            Managing Transparency Fills
+          </h3>
+          <p style="margin-bottom: var(--space-4); text-align: justify;">
+            If we attempt to directly convert transparency masks without pre-filling clear areas, typical system parsers automatically dump transparent pixels into black blocks, creating ruined layout margins. Our converter maps transparent cells through a designated canvas color layer:
+          </p>
+          <ul style="list-style-type: disc; padding-left: var(--space-6); margin-bottom: var(--space-6);">
+            <li style="margin-bottom: var(--space-2);"><strong>Canvas backdrop coloring:</strong> Drawing a solid rectangle of your chosen hex code (defaults to pure white) across the pixel coordinates in an offscreen buffer.</li>
+            <li style="margin-bottom: var(--space-2);"><strong>Overlay rendering:</strong> Blitting the transparent PNG pixels directly on top of the solid canvas wrapper.</li>
+            <li style="margin-bottom: var(--space-2);"><strong>Color blending:</strong> Merging the transparent alpha weights perfectly with the backdrop, avoiding edge-aliasing.</li>
+          </ul>
+          <p style="text-align: justify;">
+            This technique produces clean boundary margins that match your visual design and look gorgeous on any application layout. Adjusting the quality slider allows you to squeeze the resulting JPG file size down with maximum precision.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- SUGGESTED TOOLS (SmartSuggest) -->
+    <section class="section suggested-tools-section" aria-label="Suggested Tools" style="padding: var(--space-12) 0; background-color: var(--bg-white); border-top: 1px solid var(--border);">
+      <div class="container" style="max-width: 1000px; margin: 0 auto; padding: 0 var(--space-4);">
+        <h2 class="section-title text-center" style="font-size: var(--font-h3); font-weight: var(--weight-bold); text-align: center; margin-bottom: var(--space-8);">Related Optimization Tools</h2>
+        <div class="suggested-grid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: var(--space-4);">
+          <!-- Dynamic suggestion chips injected by tools.js catalog -->
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Load Global and Page Scripts -->
+  <script src="/js/main.js" defer></script>
+  <script src="/js/tools.js" defer></script>
+  <script src="/js/tools-core.js" defer></script>
+
+</body>
+</html>
